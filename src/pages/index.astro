@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base
-    title="The Peninsular Company — Branding, Websites & Marketing in Detroit"
-    description="Branding, websites, software, and marketing for home-service companies, auction houses, and Michigan businesses. A privately held company in Detroit, Michigan."
+    title="The Peninsular Company — Independent Products & Client Services"
+    description="Independent software and focused client work from Detroit. Meet the Salon products, or work with us on branding, websites, marketing, and business technology."
     canonical="https://thepeninsularcompany.com/"
-    og={{"url": "https://thepeninsularcompany.com/", "title": "The Peninsular Company", "description": "Helping businesses work better and grow. Branding, websites, software, and marketing from Detroit, Michigan, and ventures of our own.", "image": "https://thepeninsularcompany.com/og-image.png?v=4", "width": "1200", "height": "630", "alt": "The Peninsular Company: Helping businesses work better and grow. Below, a line drawing of the Livingstone Memorial Lighthouse on Belle Isle, seen across the water."}}
+    og={{"url": "https://thepeninsularcompany.com/", "title": "The Peninsular Company", "description": "Independent products and client services from Detroit. The Salon brings together apps for a life with art; our client work covers branding, websites, marketing, and technology.", "image": "https://thepeninsularcompany.com/og-image.png?v=4", "width": "1200", "height": "630", "alt": "The Peninsular Company: Helping businesses work better and grow. Below, a line drawing of the Livingstone Memorial Lighthouse on Belle Isle, seen across the water."}}
     home
 >
 <Fragment slot="head">
@@ -18,8 +18,8 @@ import Base from '../layouts/Base.astro';
                 "@id": "https://thepeninsularcompany.com/#organization",
                 "name": "The Peninsular Company",
                 "legalName": "The Peninsular Company, LLC",
-                "description": "A privately held company in Detroit, Michigan. It builds brands, websites, software, and marketing for businesses, advises auction houses on technology, and develops ventures of its own.",
-                "slogan": "Helping businesses work better and grow.",
+                "description": "A privately held company in Detroit, Michigan, developing independent software and providing branding, websites, marketing, and technology services. Its Salon products serve different parts of a life with art.",
+                "slogan": "Our own products. Your next project.",
                 "url": "https://thepeninsularcompany.com/",
                 "logo": "https://thepeninsularcompany.com/brand/icon/peninsular-icon-512.png",
                 "sameAs": ["https://apps.apple.com/us/developer/the-peninsular-company-llc/id1849003292"],
@@ -489,11 +489,21 @@ import Base from '../layouts/Base.astro';
 </Fragment>
 
     <main id="main">
-        <div class="wrap grid hero">
-            <h1><span>Helping businesses</span> <span>work better</span> <span>and grow.</span></h1>
+        <div class="wrap grid hero hero-balanced">
+            <p class="hero-kicker">Independent products &amp; client services · Detroit, Michigan</p>
+            <h1><span>Our own products.</span> <span>Your next project.</span></h1>
             <div class="hero-side">
-                <p class="statement">A privately held company in Detroit, Michigan. Branding, websites, software, and marketing for businesses, and ventures of our own.</p>
-                <p class="action"><a class="link" href="#contact">Tell us about your business</a></p>
+                <p class="statement">We develop independent software and help businesses with branding, websites, marketing and technology. A privately held company in Detroit, working across Michigan and beyond.</p>
+            </div>
+            <div class="hero-route">
+                <h2>Our products</h2>
+                <p>The Salon brings together apps for discovering, seeing, making, collecting and selling art.</p>
+                <a class="link" href="#art">Explore our products</a>
+            </div>
+            <div class="hero-route">
+                <h2>Client services</h2>
+                <p>Branding, websites, software and marketing, with a clear scope and a fixed price.</p>
+                <a class="link" href="#consulting">Find help for your business</a>
             </div>
         </div>
 
@@ -645,6 +655,143 @@ import Base from '../layouts/Base.astro';
         </figure>
         <script is:inline>window.LAKE && LAKE.paint();</script>
 
+        <section id="art" aria-labelledby="art-title">
+            <div class="wrap">
+                <div class="grid sec">
+                    <p class="section-label">Our products</p>
+                    <div class="section-body">
+                        <h2 id="art-title" class="section-title">The Salon. A life with art.</h2>
+                        <p class="section-intro">A painting every morning. A guide at the museum. A record of what you own. A working system for artists, galleries and auction houses. Five products, each serving its own part of the art world.</p>
+                    </div>
+                    <div class="salon">
+                        <div class="rail" aria-hidden="true"></div>
+                        <ol class="frames" role="list">
+                                <li class="piece" style="--c: #0A0A0A; --on: #C9A84C">
+                                    <a class="canvas" href="https://dailycanvasapp.com" tabindex="-1" aria-hidden="true">
+                                        <span class="verb">See.</span>
+                                        <svg class="mark mark-pair" viewBox="0 0 43 26" aria-hidden="true"><path fill-rule="evenodd" d="M21.5 3.164A13 13 0 1 1 21.5 22.836A13 13 0 1 1 21.5 3.164ZM7.55 6H12.05A7 7 0 0 1 12.05 20H7.55ZM10.55 9V17H12.05A4 4 0 0 0 12.05 9ZM35.554 8.34A7.25 7.25 0 1 0 35.554 17.66L33.256 15.732A4.25 4.25 0 1 1 33.256 10.268Z"/></svg>
+                                        <span class="medium">iPhone, iPad, Mac, Apple&nbsp;Watch, Apple&nbsp;TV</span>
+                                    </a>
+                                    <div class="label">
+                                        <h3><a href="https://dailycanvasapp.com">Daily Canvas</a><span class="date">, 2026</span></h3>
+                                        <p class="about">A painting every morning on your Apple screens, chosen from museums&rsquo; open collections, with the story behind it.</p>
+                                        <p class="status small"><span>Available</span><span class="muted">Free; Pro $0.99 a month</span></p>
+                                        <p class="links small">
+                                        <a href="https://apps.apple.com/us/app/daily-canvas/id6792569506" aria-label="Daily Canvas on the App Store">App Store</a>
+                                        <a href="mailto:support@dailycanvasapp.com" aria-label="Support for Daily Canvas">Support</a>
+                                        <a href="https://dailycanvasapp.com/privacy.html" aria-label="Privacy policy for Daily Canvas">Privacy</a>
+                                        <a href="https://dailycanvasapp.com/terms.html" aria-label="Terms for Daily Canvas">Terms</a>
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="piece" style="--c: #E84316; --on: #FFFFFF">
+                                    <a class="canvas" href="https://heirloomapp.io" tabindex="-1" aria-hidden="true">
+                                        <span class="verb">Keep.</span>
+                                        <svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><path fill-rule="evenodd" d="M5 0H21A5 5 0 0 0 26 5V21A5 5 0 0 0 21 26H5A5 5 0 0 0 0 21V5A5 5 0 0 0 5 0ZM7.127 6H10.158V11.484H15.842V6H18.873V20H15.842V14.516H10.158V20H7.127Z"/></svg>
+                                        <span class="medium">iPhone and the web</span>
+                                    </a>
+                                    <div class="label">
+                                        <h3><a href="https://heirloomapp.io">Heirloom</a><span class="date">, 2026</span></h3>
+                                        <p class="about">A home inventory, room by room. Photograph what you own, Heirloom reads each item&rsquo;s marks and photos, and it puts together an inventory your insurer can use.</p>
+                                        <p class="status small"><span>Available</span><span class="muted">Free</span></p>
+                                        <p class="links small">
+                                        <a href="https://apps.apple.com/us/app/heirloom-know-what-you-own/id6754576251" aria-label="Heirloom on the App Store">App Store</a>
+                                        <a href="https://web.heirloomapp.io" aria-label="Heirloom on the web">Web</a>
+                                        <a href="https://heirloomapp.io/support" aria-label="Support for Heirloom">Support</a>
+                                        <a href="https://heirloomapp.io/privacy" aria-label="Privacy policy for Heirloom">Privacy</a>
+                                        <a href="https://heirloomapp.io/terms" aria-label="Terms for Heirloom">Terms</a>
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="piece" style="--c: #1D4B3B; --on: #D8C39B">
+                                    <div class="canvas" aria-hidden="true">
+                                        <span class="verb">Sell.</span>
+                                        <svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><path fill-rule="evenodd" d="M5 0H21L26 5V21L21 26H5L0 21V5ZM6.5 6.5V10.5H11.25V20.5H14.75V10.5H19.5V6.5Z"/></svg>
+                                        <span class="medium">For auction houses, on the web</span>
+                                    </div>
+                                    <div class="label">
+                                        <h3>Theca<span class="date">, 2027</span></h3>
+                                        <p class="about">One system for a regional fine and decorative arts auction house: cataloging, consignments, art handling, bidding, invoicing and settlement.</p>
+                                        <p class="status small"><span>Opens in 2027</span><span class="muted">Web</span></p>
+                                        <p class="links small">
+                                        <a href="mailto:hello@thepeninsularcompany.com?subject=Theca" aria-label="Ask about Theca">Ask about it</a>
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="piece" style="--c: #FFFFFF; --on: #1B1915">
+                                    <div class="canvas" aria-hidden="true">
+                                        <span class="verb">Go.</span>
+                                        <svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><path transform="translate(2 0)" fill-rule="evenodd" d="M1 0H21A1 1 0 0 1 22 1V25A1 1 0 0 1 21 26H1A1 1 0 0 1 0 25V1A1 1 0 0 1 1 0ZM2.1 2.1H19.9V23.9H2.1ZM2.9 2.9H19.1V23.1H2.9ZM5.55 6H10.05A7 7 0 0 1 10.05 20H5.55ZM8.55 9V17H10.05A4 4 0 0 0 10.05 9Z"/></svg>
+                                        <span class="medium">iPhone</span>
+                                    </div>
+                                    <div class="label">
+                                        <h3>Docent<span class="date">, in the studio</span></h3>
+                                        <p class="about">A museum guide that recognizes paintings, explains what you are looking at, and remembers what you loved. A taste profile that grows with each visit.</p>
+                                        <p class="status small"><span>Coming soon</span></p>
+                                        <p class="links small">
+                                        <a href="mailto:hello@thepeninsularcompany.com?subject=Docent" aria-label="Hear when Docent is out">Tell me when</a>
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="piece wip" style="--c: #E6E2D6; --on: #1B2926">
+                                    <div class="canvas" aria-hidden="true">
+                                        <span class="verb">Make.</span>
+                                        <svg class="mark mark-todo" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24"/></svg>
+                                        <span class="medium">For artists</span>
+                                    </div>
+                                    <div class="label">
+                                        <h3>Make<span class="date">, in the studio</span></h3>
+                                        <p class="about">For artists and the galleries they work with: a studio record, portfolios, exhibitions, consignments and sales, with clear agreements and a shared account of what is owed.</p>
+                                        <p class="status small"><span>Coming soon</span></p>
+                                        <p class="links small">
+                                        <a href="mailto:hello@thepeninsularcompany.com?subject=Make%20%28for%20artists%29" aria-label="Hear when Make is out">Tell me when</a>
+                                        </p>
+                                    </div>
+                                </li>
+                        </ol>
+                        <section class="salon-atlas" aria-labelledby="salon-atlas-title">
+                            <div>
+                                <h3 id="salon-atlas-title"><a href="https://atlas.thepeninsularcompany.com/">The Peninsular Atlas</a></h3>
+                                <p>An interactive atlas of world history. See the places and periods behind the art.</p>
+                            </div>
+                            <ul class="salon-atlas-links small" role="list">
+                                <li><a href="https://atlas.thepeninsularcompany.com/app?year=1874&amp;view=flat&amp;layer=artists&amp;movement=aat%3A300021503">Explore Impressionism in 1874</a></li>
+                                <li><a href="https://atlas.thepeninsularcompany.com/app?year=1700&amp;view=flat&amp;layer=blue-and-white">Map blue-and-white ceramics in 1700</a></li>
+                            </ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="consulting" aria-labelledby="consulting-title">
+            <div class="wrap">
+                <div class="grid sec">
+                    <p class="section-label">Services</p>
+                    <div class="section-body">
+                        <h2 id="consulting-title" class="section-title">Good work starts with understanding your business.</h2>
+                        <p class="section-intro">From a new identity to a better working system: focused projects with a fixed scope and a fixed price, agreed before work begins.</p>
+                        <ul class="items" role="list">
+                            <li class="item">
+                                <h3>Branding &amp; websites</h3>
+                                <p>An identity and a website that show the quality of your work and make the next step easy.</p>
+                            </li>
+                            <li class="item">
+                                <h3>Software &amp; automation</h3>
+                                <p>Less time in spreadsheets and double entry. Tools that fit the way your team works.</p>
+                            </li>
+                            <li class="item">
+                                <h3>Marketing &amp; growth</h3>
+                                <p>Clear positioning, useful content, and campaigns that bring the right customers.</p>
+                            </li>
+                        </ul>
+                        <p class="section-note">See our work for <a href="home-services/">home-service companies</a>, <a href="auction-houses/">auction houses</a>, and <a href="detroit/">businesses in Detroit</a>.</p>
+                        <p class="section-action"><a class="link" href="mailto:hello@thepeninsularcompany.com?subject=Let%27s%20talk%20business">Tell us what you&rsquo;d like to improve</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="portfolio" aria-labelledby="portfolio-title">
             <div class="wrap">
                 <div class="grid sec">
@@ -679,34 +826,6 @@ import Base from '../layouts/Base.astro';
                             <p class="note">Branding and website, with marketing input, for Lotus International&rsquo;s sister company.</p>
                         </li>
                     </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="consulting" aria-labelledby="consulting-title">
-            <div class="wrap">
-                <div class="grid sec">
-                    <p class="section-label">Services</p>
-                    <div class="section-body">
-                        <h2 id="consulting-title" class="section-title">We get to know your business. Then we build what helps.</h2>
-                        <p class="section-intro">Every engagement has a fixed scope and a fixed price. We build it, hand it over, and it keeps running.</p>
-                        <ul class="items" role="list">
-                            <li class="item">
-                                <h3>Branding &amp; websites</h3>
-                                <p>An identity and a website that show the quality of your work and make the next step easy.</p>
-                            </li>
-                            <li class="item">
-                                <h3>Software &amp; automation</h3>
-                                <p>Less time in spreadsheets and double entry. Tools that fit the way your team works.</p>
-                            </li>
-                            <li class="item">
-                                <h3>Marketing &amp; growth</h3>
-                                <p>Clear positioning, useful content, and campaigns that bring the right customers.</p>
-                            </li>
-                        </ul>
-                        <p class="section-note">See our work for <a href="home-services/">home-service companies</a>, <a href="auction-houses/">auction houses</a>, and <a href="detroit/">businesses in Detroit</a>.</p>
-                        <p class="section-action"><a class="link" href="mailto:hello@thepeninsularcompany.com?subject=Let%27s%20talk%20business">Tell us what you&rsquo;d like to improve</a></p>
-                    </div>
                 </div>
             </div>
         </section>
@@ -750,115 +869,6 @@ import Base from '../layouts/Base.astro';
             </div>
         </section>
 
-        <section id="art" aria-labelledby="art-title">
-            <div class="wrap">
-                <div class="grid sec">
-                    <p class="section-label">The Salon</p>
-                    <div class="section-body">
-                        <h2 id="art-title" class="section-title">Five apps for a life with art.</h2>
-                        <p class="section-intro">From the artist&rsquo;s studio to the museum, the home and the auction house: five apps for making, seeing, keeping and selling art. Each serves its own audience; together, they are The Salon.</p>
-                    </div>
-                    <div class="salon">
-                        <div class="rail" aria-hidden="true"></div>
-                        <ol class="frames" role="list">
-                                <li class="piece" style="--c: #0A0A0A; --on: #C9A84C">
-                                    <a class="canvas" href="https://dailycanvasapp.com" tabindex="-1" aria-hidden="true">
-                                        <span class="verb">See.</span>
-                                        <svg class="mark mark-pair" viewBox="0 0 43 26" aria-hidden="true"><path fill-rule="evenodd" d="M21.5 3.164A13 13 0 1 1 21.5 22.836A13 13 0 1 1 21.5 3.164ZM7.55 6H12.05A7 7 0 0 1 12.05 20H7.55ZM10.55 9V17H12.05A4 4 0 0 0 12.05 9ZM35.554 8.34A7.25 7.25 0 1 0 35.554 17.66L33.256 15.732A4.25 4.25 0 1 1 33.256 10.268Z"/></svg>
-                                        <span class="medium">iPhone, iPad, Mac, Apple&nbsp;Watch, Apple&nbsp;TV</span>
-                                    </a>
-                                    <div class="label">
-                                        <h3><a href="https://dailycanvasapp.com">Daily Canvas</a><span class="date">, 2026</span></h3>
-                                        <p class="about">A painting every morning on every Apple screen you own, chosen from more than 2,700 public-domain works in six museums&rsquo; open collections, with the story behind it.</p>
-                                        <p class="status small"><span>Available</span><span class="muted">Free; Pro $0.99 a month</span></p>
-                                        <p class="links small">
-                                        <a href="https://apps.apple.com/us/app/daily-canvas/id6792569506" aria-label="Daily Canvas on the App Store">App Store</a>
-                                        <a href="mailto:support@dailycanvasapp.com" aria-label="Support for Daily Canvas">Support</a>
-                                        <a href="https://dailycanvasapp.com/privacy.html" aria-label="Privacy policy for Daily Canvas">Privacy</a>
-                                        <a href="https://dailycanvasapp.com/terms.html" aria-label="Terms for Daily Canvas">Terms</a>
-                                        </p>
-                                    </div>
-                                </li>
-                                <li class="piece" style="--c: #E84316; --on: #FFFFFF">
-                                    <a class="canvas" href="https://heirloomapp.io" tabindex="-1" aria-hidden="true">
-                                        <span class="verb">Keep.</span>
-                                        <svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><path fill-rule="evenodd" d="M5 0H21A5 5 0 0 0 26 5V21A5 5 0 0 0 21 26H5A5 5 0 0 0 0 21V5A5 5 0 0 0 5 0ZM7.127 6H10.158V11.484H15.842V6H18.873V20H15.842V14.516H10.158V20H7.127Z"/></svg>
-                                        <span class="medium">iPhone and the web</span>
-                                    </a>
-                                    <div class="label">
-                                        <h3><a href="https://heirloomapp.io">Heirloom</a><span class="date">, 2026</span></h3>
-                                        <p class="about">A home inventory, room by room. Photograph what you own, Heirloom reads each item&rsquo;s marks and photos, and it puts together an inventory your insurer can use.</p>
-                                        <p class="status small"><span>Available</span><span class="muted">Free</span></p>
-                                        <p class="links small">
-                                        <a href="https://apps.apple.com/us/app/heirloom-know-what-you-own/id6754576251" aria-label="Heirloom on the App Store">App Store</a>
-                                        <a href="https://web.heirloomapp.io" aria-label="Heirloom on the web">Web</a>
-                                        <a href="https://heirloomapp.io/support" aria-label="Support for Heirloom">Support</a>
-                                        <a href="https://heirloomapp.io/privacy" aria-label="Privacy policy for Heirloom">Privacy</a>
-                                        <a href="https://heirloomapp.io/terms" aria-label="Terms for Heirloom">Terms</a>
-                                        </p>
-                                    </div>
-                                </li>
-                                <li class="piece" style="--c: #1D4B3B; --on: #D8C39B">
-                                    <div class="canvas" aria-hidden="true">
-                                        <span class="verb">Sell.</span>
-                                        <svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><path fill-rule="evenodd" d="M5 0H21L26 5V21L21 26H5L0 21V5ZM6.5 6.5V10.5H11.25V20.5H14.75V10.5H19.5V6.5Z"/></svg>
-                                        <span class="medium">For auction houses, on the web</span>
-                                    </div>
-                                    <div class="label">
-                                        <h3>Theca<span class="date">, 2027</span></h3>
-                                        <p class="about">The system a regional fine and decorative arts auction house runs on: catalog entries drafted in the house&rsquo;s own style, consignments, art handling, invoicing and settlement, and its own online and telephone bidding.</p>
-                                        <p class="status small"><span>Opens in 2027</span><span class="muted">Web</span></p>
-                                        <p class="links small">
-                                        <a href="mailto:hello@thepeninsularcompany.com?subject=Theca" aria-label="Ask about Theca">Ask about it</a>
-                                        </p>
-                                    </div>
-                                </li>
-                                <li class="piece" style="--c: #FFFFFF; --on: #1B1915">
-                                    <div class="canvas" aria-hidden="true">
-                                        <span class="verb">Go.</span>
-                                        <svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><path transform="translate(2 0)" fill-rule="evenodd" d="M1 0H21A1 1 0 0 1 22 1V25A1 1 0 0 1 21 26H1A1 1 0 0 1 0 25V1A1 1 0 0 1 1 0ZM2.1 2.1H19.9V23.9H2.1ZM2.9 2.9H19.1V23.1H2.9ZM5.55 6H10.05A7 7 0 0 1 10.05 20H5.55ZM8.55 9V17H10.05A4 4 0 0 0 10.05 9Z"/></svg>
-                                        <span class="medium">iPhone</span>
-                                    </div>
-                                    <div class="label">
-                                        <h3>Docent<span class="date">, in the studio</span></h3>
-                                        <p class="about">A guide who knows the collection and gets to know you. Point your phone at a painting to learn about it, remember what you loved, and build a taste profile with every museum visit.</p>
-                                        <p class="status small"><span>Coming soon</span></p>
-                                        <p class="links small">
-                                        <a href="mailto:hello@thepeninsularcompany.com?subject=Docent" aria-label="Hear when Docent is out">Tell me when</a>
-                                        </p>
-                                    </div>
-                                </li>
-                                <li class="piece wip" style="--c: #E6E2D6; --on: #1B2926">
-                                    <div class="canvas" aria-hidden="true">
-                                        <span class="verb">Make.</span>
-                                        <svg class="mark mark-todo" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24"/></svg>
-                                        <span class="medium">For artists</span>
-                                    </div>
-                                    <div class="label">
-                                        <h3>Make<span class="date">, in the studio</span></h3>
-                                        <p class="about">For artists and the galleries they work with: a studio record, portfolios, exhibitions, consignments and sales, with clear agreements and a shared account of what is owed.</p>
-                                        <p class="status small"><span>Coming soon</span></p>
-                                        <p class="links small">
-                                        <a href="mailto:hello@thepeninsularcompany.com?subject=Make%20%28for%20artists%29" aria-label="Hear when Make is out">Tell me when</a>
-                                        </p>
-                                    </div>
-                                </li>
-                        </ol>
-                        <section class="salon-atlas" aria-labelledby="salon-atlas-title">
-                            <div>
-                                <h3 id="salon-atlas-title"><a href="https://atlas.thepeninsularcompany.com/">The Peninsular Atlas</a></h3>
-                                <p>An interactive atlas of world history. See the places and periods behind the art.</p>
-                            </div>
-                            <ul class="salon-atlas-links small" role="list">
-                                <li><a href="https://atlas.thepeninsularcompany.com/app?year=1874&amp;view=flat&amp;layer=artists&amp;movement=aat%3A300021503">Explore Impressionism in 1874</a></li>
-                                <li><a href="https://atlas.thepeninsularcompany.com/app?year=1700&amp;view=flat&amp;layer=blue-and-white">Map blue-and-white ceramics in 1700</a></li>
-                            </ul>
-                        </section>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <section id="works" aria-labelledby="works-title">
             <div class="wrap">
                 <div class="grid sec">
@@ -890,7 +900,7 @@ import Base from '../layouts/Base.astro';
                 <div class="grid sec">
                     <p class="section-label">Contact</p>
                     <div class="section-body">
-                        <h2 id="contact-title" class="section-title">What would make your business better?</h2>
+                        <h2 id="contact-title" class="section-title">An idea, a project, or a question?</h2>
                         <p class="email"><a href="mailto:hello@thepeninsularcompany.com">hello@thepeninsularcompany.com</a></p>
                         <p class="phone"><a href="tel:+13135282200">(313) 528-2200</a></p>
                         <form class="note-form" id="note-form" action="https://formspree.io/f/mjgegwad" method="POST">

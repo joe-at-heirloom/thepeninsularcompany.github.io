@@ -6,10 +6,10 @@ Company site for The Peninsular Company, LLC, a privately held company in Detroi
 
 ## What's on the page
 
-The home page says each thing once, in this order:
+The home page gives products and client services equal weight. After the hero and lake, the sections run: The Salon, Services, Selected work, Auction houses, Other ventures, Contact. Each section says its part once:
 
-- **Header**: the compact signature (a solid pine-green block, #234B40, with the Archivo wordmark) and six links, the same on every page (on the home page they stay on the page; elsewhere they lead back to its sections). On a phone the links take their own row; there is no menu button.
-- **Hero**: the headline, one statement, one link to Contact.
+- **Header**: the compact signature (a solid pine-green block, #234B40, with the Archivo wordmark) and six links (Products, Services, Client work, Auction houses, Ventures, Contact), the same on every page (on the home page they stay on the page; elsewhere they lead back to its sections). On a phone the links take two rows of three; there is no menu button.
+- **Hero**: two equal routes into the company: its own products and client services. The headline, “Our own products. Your next project.”, is followed by a brief company introduction and a clear link for each route.
 - **The lake**: a line drawing across the full width of the page, directly under the hero, looking across the water at the east end of Belle Isle. On the left is the William Livingstone Memorial Lighthouse (Albert Kahn, architect; Géza Maróti, sculptor; 1930), drawn from measured proportions. In the middle is a freighter; to the right is open water. The drawing is pinned to its left edge and never taller than half its width, so a phone still shows the lighthouse and the whole freighter. It is drawn as the place is at that moment, and it carries no caption:
   - **The hour.** Afternoon, golden hour, sunset, blue hour, and night, with the sun and moon placed where they actually are. After dark the lighthouse lamp blinks the way the Coast Guard lists it (occulting white, 4 s).
   - **The sky.** After sunset the stars are the real ones in that direction: the 419 stars of the Yale Bright Star Catalogue down to magnitude 4.0 (about what a city sky shows), plus Mercury, Venus, Mars, Jupiter, and Saturn. Each appears when the sky is dark enough for it, Venus first. Planet positions were checked against NASA JPL Horizons on four dates and agree within 0.03°.

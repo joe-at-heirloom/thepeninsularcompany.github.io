@@ -112,6 +112,19 @@ a:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
 .statement { font-size: 19px; line-height: 1.42; letter-spacing: -0.01em; text-wrap: pretty; }
 .hero-side .action { margin-top: 20px; }
 
+/* Two equal routes into the company: its own products and client work. */
+.hero-balanced { row-gap: 30px; padding-top: 56px; padding-bottom: 60px; }
+.hero-kicker { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.hero-route { grid-column: span 6; border-top: 1px solid var(--rule); padding-top: 20px; }
+.hero-route h2 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
+.hero-route p { max-width: 44ch; margin: 10px 0 16px; color: var(--ink-2); font-size: 17px; line-height: 1.5; }
+.hero-route a { display: inline-block; }
+@media (max-width: 640px) {
+    .hero-balanced { row-gap: 24px; }
+    .hero-route { grid-column: 1 / -1; }
+    .hero-kicker { max-width: 30ch; }
+}
+
 /* ---------- The lake ---------- */
 .band { margin: 0; }
 .lake {
@@ -535,7 +548,8 @@ h2.section-label { font-family: var(--font); }
 
 @media (max-width: 700px) {
     /* The nav takes its own row under the signature. */
-    .site-nav { width: 100%; justify-content: space-between; gap: 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+    .site-nav { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); width: 100%; gap: 6px 8px; padding-top: 12px; border-top: 1px solid var(--rule); }
+    .site-nav a { font-size: 14px; white-space: nowrap; }
 }
 
 @media (max-width: 640px) {
