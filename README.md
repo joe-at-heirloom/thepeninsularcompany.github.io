@@ -23,7 +23,7 @@ The home page gives products and client services equal weight. After the hero an
 - **Contact**: one question, the email address, a short note form, and a link to joelint.com. The form posts to Formspree and is guarded by Cloudflare Turnstile (the same widget as joelint.com, "Formspree contact forms", because both post to one Formspree form, which holds its secret key). Turnstile's script loads only when someone clicks into the form.
 - **Footer**: the page's one pine field, holding the white signature, the legal name, Detroit, the state motto, and links to Privacy, Terms, and Brand.
 
-Keep it this spare. A new sentence should replace one, not join it. Homepage screenshots use two roomy columns on desktop and one on narrower screens; the fifth project spans the row. Images retain their complete aspect ratio. Project pages show the interaction at full width.
+Keep it this spare. A new sentence should replace one, not join it. Each project uses a full-width row: a monochrome vector identity and short description beside a layered pair of screenshots. The homepage establishes the design, and a foreground view shows the distinctive feature. On phones the images stack with a small overlap. Both open in a keyboard-accessible image viewer and retain their complete aspect ratio. The same component carries the pair onto the project page.
 
 ## Adding a work
 
@@ -31,7 +31,7 @@ Keep it this spare. A new sentence should replace one, not join it. Homepage scr
 
 **An art app:** copy an `<li class="piece">` in the Salon, set `--c` (the frame's color) and `--on` (the verb's color), and fill in the verb, the medium line, and the wall label. Add `wip` to the class for an app that isn't out yet.
 
-**A client project:** add a record to `src/data/projects.ts`, which supplies both the homepage and `src/components/ProjectCase.astro`. Add a short route under `src/pages/work/` that passes the matching record to the shared component. Store an authentic logo in `public/images/portfolio/logos/` and a capture of the feature in use in `public/images/portfolio/`, with a 768px variant. Record the actual image dimensions and explain the interaction state in the caption. Keep the credit accurate: say whose work it was and in what role. Add the page to `public/sitemap.xml`.
+**A client project:** add a record to `src/data/projects.ts`, which supplies both the homepage and `src/components/ProjectCase.astro`. Add a short route under `src/pages/work/` that passes the matching record to the shared component. Store a path-based SVG of the authentic logo in `public/images/portfolio/logos/`, using Peninsular ink (`#1B2926`) and a close-fitting viewBox. Store separate 1440px captures of the homepage and the feature in use in `public/images/portfolio/`, each with a 768px variant. Record the actual image dimensions and explain the interaction state in the caption. Keep the credit accurate: say whose work it was and in what role. Add the page to `public/sitemap.xml`.
 
 ## Search pages
 

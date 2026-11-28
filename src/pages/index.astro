@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import {projects} from '../data/projects';
+import ProjectScreens from '../components/ProjectScreens.astro';
+import CaptureViewer from '../components/CaptureViewer.astro';
 ---
 <Base
     title="The Peninsular Company — Independent Products & Client Services"
@@ -801,31 +803,26 @@ import {projects} from '../data/projects';
                         <h2 id="portfolio-title" class="section-title">Selected work</h2>
                         <p class="section-intro">Websites that give people something useful to do: design a sign, build a manufacturing program, play through a process, check a draft, or sit in with a band.</p>
                     </div>
-                    <ul class="portfolio-grid" role="list">
-                        {projects.map(project => <li class="portfolio-card">
-                            <div class="portfolio-identity">
-                                <img class="portfolio-logo" src={`/images/portfolio/logos/${project.logo}`} alt="" width="200" height="56" loading="lazy" />
-                                <h3><a href={`/work/${project.slug}/`}>{project.name}</a></h3>
-                                <p class="portfolio-industry">{project.industry}</p>
-                            </div>
-                            <figure class="portfolio-screen">
-                                <div class="screen-address">{project.host}</div>
-                                <a href={`/work/${project.slug}/`} aria-label={`See the ${project.name} project`}>
-                                    <img src={`/images/portfolio/${project.image}.jpg`} srcset={`/images/portfolio/${project.image}-768.jpg 768w, /images/portfolio/${project.image}.jpg 1280w`} sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 588px" alt={project.caption} width={project.width} height={project.height} loading="lazy" decoding="async" />
+                    <ul class="portfolio-list" role="list">
+                        {projects.map(project => <li class="portfolio-project" data-project={project.slug}>
+                            <div class="portfolio-copy">
+                                <a class={`portfolio-brand logo-${project.slug}`} href={`/work/${project.slug}/`} aria-label={`View the ${project.name} project`}>
+                                    <img src={`/images/portfolio/logos/${project.logo}`} alt={project.name} width={project.logoWidth} height={project.logoHeight} loading="lazy" decoding="async" />
                                 </a>
-                                <figcaption>{project.caption}</figcaption>
-                            </figure>
-                            <div class="portfolio-description">
-                                <h4>{project.feature}</h4>
-                                <p>{project.description}</p>
-                                <p class="portfolio-credit">{project.credit}</p>
+                                <p class="portfolio-industry">{project.industry}</p>
+                                <h3>{project.feature}</h3>
+                                <p class="portfolio-summary">{project.description}</p>
+                                <p class="portfolio-role">{project.role}</p>
+                                <div class="portfolio-actions"><a class="link" href={`/work/${project.slug}/`}>View project</a>{project.links.map(link => <a class="link" href={link.href}>{link.label}</a>)}</div>
                             </div>
-                            <p class="portfolio-actions"><a class="link" href={`/work/${project.slug}/`}>View the project</a><a class="link" href={project.links[0].href}>{project.links[0].label}</a></p>
+                            <ProjectScreens project={project} />
                         </li>)}
                     </ul>
                 </div>
             </div>
         </section>
+
+        <CaptureViewer />
 
         <section id="advisory" aria-labelledby="advisory-title">
             <div class="wrap">

@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectScreens from './ProjectScreens.astro';
+import CaptureViewer from './CaptureViewer.astro';
 import {projects, type PortfolioProject} from '../data/projects';
 interface Props { project: PortfolioProject; }
 const {project: p} = Astro.props;
@@ -27,8 +29,8 @@ const graph = {
       <p class="back small"><a href="/#portfolio">Selected work</a></p>
       <div class="grid project-head">
         <div class="project-title">
-          <img class="project-case-logo" src={`/images/portfolio/logos/${p.logo}`} alt="" width="200" height="64" />
-          <h1 id="project-title">{p.name}</h1>
+          <img class={`project-case-logo logo-${p.slug}`} src={`/images/portfolio/logos/${p.logo}`} alt={p.name} width={p.logoWidth} height={p.logoHeight} decoding="async" />
+          <h1 id="project-title">{p.feature}</h1>
           <p class="deck">{p.deck}</p>
         </div>
         <dl class="facts small">
@@ -38,13 +40,7 @@ const graph = {
           <div><dt>Website</dt><dd><a class="link" href={p.url}>{p.host}</a></dd></div>
         </dl>
       </div>
-      <figure class="feature-view">
-        <div class="screen-address">{p.host} <span>{p.feature}</span></div>
-        <a href={p.links[0].href} aria-label={`${p.links[0].label} on ${p.host}`}>
-          <img src={`/images/portfolio/${p.image}.jpg`} srcset={`/images/portfolio/${p.image}-768.jpg 768w, /images/portfolio/${p.image}.jpg 1280w`} sizes="(max-width: 1280px) 100vw, 1200px" alt={p.caption} width={p.width} height={p.height} decoding="async" />
-        </a>
-        <figcaption>{p.caption} <a class="link capture-original" href={`/images/portfolio/${p.image}.jpg`}>View full-size screenshot</a></figcaption>
-      </figure>
+      <ProjectScreens project={p} />
       <div class="project-live-links">{p.links.map(link => <a class="link" href={link.href}>{link.label}</a>)}</div>
       <div class="grid story">
         <p class="summary">{p.summary}</p>
@@ -52,10 +48,11 @@ const graph = {
       </div>
       {p.extra && <figure class="feature-view feature-view-secondary">
         <div class="screen-address">{p.host} <span>AIMWC course program</span></div>
-        <img src={`/images/portfolio/${p.extra.image}.jpg`} alt={p.extra.caption} width={p.extra.width} height={p.extra.height} loading="lazy" decoding="async" />
+        <a href={`/images/portfolio/${p.extra.image}.jpg`} data-capture data-title={`${p.name} · AIMWC`} data-caption={p.extra.caption} aria-label="Enlarge the AIMWC course program screenshot"><img src={`/images/portfolio/${p.extra.image}.jpg`} alt={p.extra.caption} width={p.extra.width} height={p.extra.height} loading="lazy" decoding="async" /></a>
         <figcaption>{p.extra.caption} <a class="link capture-original" href={`/images/portfolio/${p.extra.image}.jpg`}>View full-size screenshot</a></figcaption>
       </figure>}
       <p class="more small"><a class="link" href="/#portfolio">All selected work</a><a class="link" href={`/work/${next.slug}/`}>Next: {next.name}</a></p>
     </article>
+    <CaptureViewer />
   </main>
 </Base>

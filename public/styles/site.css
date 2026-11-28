@@ -673,38 +673,82 @@ h2.section-label { font-family: var(--font); }
     footer .quiet { color: var(--ink-2); }
 }
 
-/* Selected work: real brands and readable captures of the interaction. */
-.portfolio-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; list-style: none; margin: 40px 0 0; padding: 0; }
-.portfolio-card { min-width: 0; border-top: 1px solid var(--rule); padding-top: 24px; }
-.portfolio-logo { display: block; width: auto; max-width: 200px; height: 60px; object-fit: contain; object-position: left center; margin-bottom: 18px; }
-.portfolio-identity h3 { font-size: 23px; line-height: 1.2; letter-spacing: -0.02em; }
-.portfolio-identity h3 a { text-decoration: none; }
-.portfolio-industry { margin-top: 5px; color: var(--ink-2); font-size: 14px; }
-.portfolio-screen { margin: 24px 0 0; }
-.screen-address { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 14px; border: 1px solid var(--rule); background: rgba(255,255,255,0.45); color: var(--ink-2); font-size: 14px; line-height: 1.4; }
-.portfolio-screen img, .feature-view img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-top: 0; }
-.portfolio-screen figcaption, .feature-view figcaption { margin-top: 10px; max-width: 75ch; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
-.portfolio-description { margin-top: 22px; }
-.portfolio-description h4 { font-size: 23px; line-height: 1.2; letter-spacing: -0.02em; }
-.portfolio-description > p { margin-top: 10px; }
-.portfolio-description .portfolio-credit { color: var(--ink-2); font-size: 14px; line-height: 1.5; }
-.portfolio-actions, .project-live-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 24px; margin-top: 20px; }
-.portfolio-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 40px; align-content: start; }
-.portfolio-card:last-child:nth-child(odd) .portfolio-screen { grid-column: 1; grid-row: 1 / span 3; margin-top: 0; }
-.portfolio-card:last-child:nth-child(odd) .portfolio-identity, .portfolio-card:last-child:nth-child(odd) .portfolio-description, .portfolio-card:last-child:nth-child(odd) .portfolio-actions { grid-column: 2; }
-.project-case-logo { display: block; width: auto; max-width: 240px; height: 76px; object-fit: contain; object-position: left center; margin-bottom: 24px; }
+/* Selected work: one identity, with the website and its feature in context. */
+.portfolio-list { grid-column: 1 / -1; margin: 44px 0 0; padding: 0; list-style: none; }
+.portfolio-project { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.8fr); align-items: center; gap: 64px; padding: 54px 0; border-top: 1px solid var(--rule); }
+.portfolio-project:first-child { padding-top: 44px; }
+.portfolio-brand { display: flex; align-items: center; width: fit-content; min-height: 100px; margin-bottom: 24px; text-decoration: none; }
+.portfolio-brand img { display: block; width: 240px; max-width: 100%; height: auto; }
+.portfolio-brand.logo-lotus-international img { width: 124px; }
+.portfolio-brand.logo-clark-waterproofing img { width: 210px; }
+.portfolio-brand.logo-johnny-rhoades img { width: 230px; }
+.portfolio-industry { color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.portfolio-copy h3 { margin-top: 12px; font-size: clamp(25px, 2.25vw, 32px); line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+.portfolio-summary { margin-top: 14px; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.portfolio-role { margin-top: 18px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.portfolio-actions, .project-live-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 22px; margin-top: 20px; font-size: 15px; }
+.project-screens { min-width: 0; margin: 0; }
+.screen-stack { position: relative; padding-bottom: 30%; }
+.screen-frame { display: block; overflow: hidden; border: 1px solid rgba(27,41,38,.2); background: var(--ground); color: var(--ink); text-decoration: none; box-shadow: 0 12px 28px -16px rgba(27,41,38,.35); }
+.screen-home { position: relative; width: 86%; }
+.screen-feature { position: absolute; right: 0; bottom: 0; width: 70%; box-shadow: 0 14px 30px -12px rgba(27,41,38,.35); }
+.screen-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; padding: 5px 10px; background: var(--ground); font-size: 14px; line-height: 1.2; border-bottom: 1px solid rgba(27,41,38,.15); }
+.screen-label > span:last-child { color: var(--ink-2); }
+.screen-label svg { flex: none; width: 16px; height: 16px; }
+.screen-frame img { display: block; width: 100%; height: auto; }
+.screen-frame { cursor: zoom-in; }
+.screen-frame:hover { border-color: var(--ink-2); }
+.screen-frame:focus-visible { position: relative; z-index: 2; outline: 3px solid var(--pine); outline-offset: 4px; }
+.screen-feature:focus-visible { position: absolute; }
+.screen-note { margin-top: 18px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.project-case-logo { display: block; width: 280px; max-width: 100%; height: auto; margin-bottom: 32px; }
+.project-case-logo.logo-lotus-international { width: 148px; }
+.project-case-logo.logo-clark-waterproofing { width: 240px; }
+.project-case-logo.logo-johnny-rhoades { width: 250px; }
+.project .project-screens { margin-top: 24px; max-width: 1080px; margin-inline: auto; }
 .feature-view { margin: 20px 0 0; }
 .feature-view-secondary { margin-top: 48px; }
+.screen-address { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--rule); font-size: 14px; line-height: 1.4; }
+.feature-view img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-top: 0; }
+.feature-view figcaption { margin-top: 10px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
 .capture-original { display: inline-block; margin-left: 8px; }
-@media (max-width: 900px) {
-    .portfolio-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-    .portfolio-card:last-child:nth-child(odd) { display: block; }
-    .portfolio-card:last-child:nth-child(odd) .portfolio-screen { margin-top: 24px; }
+.capture-viewer { width: min(1500px, calc(100% - 48px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 0; background: var(--ground); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.25); }
+.capture-viewer::backdrop { background: rgba(15,25,22,.82); }
+.capture-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--rule); }
+.capture-toolbar h2 { font: 500 16px/1.4 var(--font); letter-spacing: 0; }
+.capture-close { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; flex: none; padding: 8px 0 8px 12px; border: 0; background: none; color: inherit; font: 500 15px/1 var(--font); cursor: pointer; }
+.capture-close svg { width: 22px; height: 22px; }
+.capture-image { background: rgba(27,41,38,.04); }
+.capture-image img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 220px); object-fit: contain; }
+.capture-footer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; padding: 16px 20px 20px; font-size: 14px; line-height: 1.4; }
+.capture-caption { max-width: 95ch; }
+html:has(.capture-viewer[open]) { overflow: hidden; }
+@media (max-width: 1000px) {
+    .portfolio-project { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 0 48px; }
+    .portfolio-copy { max-width: 540px; }
+    .portfolio-brand { min-height: 0; margin-bottom: 28px; }
+    .portfolio-brand.logo-lotus-international img { width: 108px; }
+    .portfolio-brand.logo-clark-waterproofing img { width: 190px; }
+    .portfolio-copy h3 { font-size: 28px; }
+}
+@media (max-width: 700px) {
+    .portfolio-list { margin-top: 28px; }
+    .portfolio-project { gap: 28px; }
+    .screen-stack { display: flex; flex-direction: column; padding-bottom: 0; }
+    .screen-home { width: 90%; }
+    .screen-feature, .screen-feature:focus-visible { position: relative; width: 90%; margin: -6% 0 0 auto; }
+    .screen-label { min-height: 28px; padding: 5px 8px; font-size: 12px; }
+    .screen-label svg { width: 14px; height: 14px; }
+    .screen-note { max-width: 35ch; }
+    .capture-viewer { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+    .capture-toolbar { padding: 8px 12px; gap: 12px; }
+    .capture-toolbar h2 { font-size: 14px; }
+    .capture-image img { max-height: calc(100dvh - 240px); }
+    .capture-footer { padding: 12px; }
 }
 @media print {
-    .portfolio-grid { display: block; }
-    .portfolio-card, .portfolio-card:last-child:nth-child(odd) { display: block; break-inside: avoid; margin-bottom: 30px; }
-    .portfolio-logo { height: 40px; }
-    .portfolio-screen { max-width: 460px; }
-    .portfolio-actions { display: none; }
+    .portfolio-project { break-inside: avoid; padding: 24px 0; gap: 24px; grid-template-columns: 1fr 2fr; }
+    .portfolio-brand { min-height: 0; }
+    .portfolio-brand img { max-height: 70px; max-width: 180px; object-fit: contain; object-position: left; }
+    .portfolio-actions, .capture-viewer, .screen-label svg { display: none; }
 }
