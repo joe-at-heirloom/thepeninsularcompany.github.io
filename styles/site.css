@@ -240,6 +240,27 @@ main > section { padding-top: 112px; scroll-margin-top: -80px; }
 /* Five frames hung from one picture rail, each with a museum wall label beneath it.
    A frame is the app's color; empty frames are the apps still in the studio. */
 .salon { grid-column: 1 / -1; margin-top: 44px; }
+.salon-atlas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 32px;
+    margin-top: 38px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ink);
+}
+.salon-atlas h3,
+.salon-atlas p { margin: 0; }
+.salon-atlas p { margin-top: 4px; }
+.salon-atlas-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
 .rail { height: 0; border-top: 1px solid var(--ink); position: relative; }
 .frames {
     display: grid;
