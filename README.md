@@ -15,7 +15,7 @@ The home page gives products and client services equal weight. After the hero an
   - **The sky.** After sunset the stars are the real ones in that direction: the 419 stars of the Yale Bright Star Catalogue down to magnitude 4.0 (about what a city sky shows), plus Mercury, Venus, Mars, Jupiter, and Saturn. Each appears when the sky is dark enough for it, Venus first. Planet positions were checked against NASA JPL Horizons on four dates and agree within 0.03°.
   - **The year.** The island's trees are in leaf from mid-May to late October and bare from mid-November to mid-April, with a few weeks of change between. Ice sets in through January, is solid in February, and is gone by late March (a typical year; it goes by the calendar, not by measurement). The freighter is absent while the Soo Locks are closed, from 11:59 pm on January 15 to 12:01 am on March 25.
   - **The weather.** Wind breaks the water lines into chop, fog fades the far shore and the freighter, cloud draws a few long lines across the sky and dims the sun, moon, and stars, and rain and snow fall. The reading is the National Weather Service's latest observation at Detroit City Airport (station KDET), fetched by the visitor's browser from api.weather.gov and kept for ten minutes. If it fails or is more than three hours old, the lake is calm and clear. This is the only outside request the page makes when it opens, and the privacy policy says so.
-- **Work**: four client projects, each a small screenshot, the name, the industry, and one sentence giving scope and credit. Each links to its page under `work/`.
+- **Work**: five project stories led by the real site logos and captures of the features in use: Hunt’s sign designer, Lotus’s Build a Program wizard, Clark’s Beat the Storm game, TrialAssure’s readability checker and AIMWC program, and Johnny Rhoades’s blues simulator. Captions explain the state shown; case-study pages include full-size captures, accurate credits, and direct links to the live features.
 - **Services**: one statement and three services, a sentence each.
 - **Auction houses**: one statement and six areas, a sentence each.
 - **The Salon**: the art apps as one family, hung as a gallery wall: five frames on a picture rail, each the app's color with a verb (See, Keep, Sell, Go, Make), and a museum wall label under it with the name, year, one sentence, status, and the app's own links. Daily Canvas, Heirloom, and Theca, plus Docent, the museum guide, in white with its framed-D hallmark, and an empty, primed frame for Make, the artist studio record. Docent and Make are both marked "Coming soon". Theca's brand rules keep its logo away from the company's marks, so the wall uses names and colors, never app logos.
@@ -23,7 +23,7 @@ The home page gives products and client services equal weight. After the hero an
 - **Contact**: one question, the email address, a short note form, and a link to joelint.com. The form posts to Formspree and is guarded by Cloudflare Turnstile (the same widget as joelint.com, "Formspree contact forms", because both post to one Formspree form, which holds its secret key). Turnstile's script loads only when someone clicks into the form.
 - **Footer**: the page's one pine field, holding the white signature, the legal name, Detroit, the state motto, and links to Privacy, Terms, and Brand.
 
-Keep it this spare. A new sentence should replace one, not join it. Screenshots stay small on the home page; the project pages are where they get room.
+Keep it this spare. A new sentence should replace one, not join it. Homepage screenshots use two roomy columns on desktop and one on narrower screens; the fifth project spans the row. Images retain their complete aspect ratio. Project pages show the interaction at full width.
 
 ## Adding a work
 
@@ -31,7 +31,7 @@ Keep it this spare. A new sentence should replace one, not join it. Screenshots 
 
 **An art app:** copy an `<li class="piece">` in the Salon, set `--c` (the frame's color) and `--on` (the verb's color), and fill in the verb, the medium line, and the wall label. Add `wip` to the class for an app that isn't out yet.
 
-**A client project:** copy a folder under `src/pages/work/`, change its title, facts, summary, three points, and images, and add an `<li class="card">` to the Work list in `src/pages/index.astro`. Each project needs three images in `public/images/portfolio/`: `name-website.jpg` (1280 × 860), `name-website-768.jpg` (the same, 768 × 516, for the home page card), and `name-mobile.jpg` (390 × 844). Keep the credit accurate: say whose work it was and in what role. Add the page to `public/sitemap.xml`.
+**A client project:** add a record to `src/data/projects.ts`, which supplies both the homepage and `src/components/ProjectCase.astro`. Add a short route under `src/pages/work/` that passes the matching record to the shared component. Store an authentic logo in `public/images/portfolio/logos/` and a capture of the feature in use in `public/images/portfolio/`, with a 768px variant. Record the actual image dimensions and explain the interaction state in the caption. Keep the credit accurate: say whose work it was and in what role. Add the page to `public/sitemap.xml`.
 
 ## Search pages
 

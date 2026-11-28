@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import {projects, type PortfolioProject} from '../data/projects';
+interface Props { project: PortfolioProject; }
+const {project: p} = Astro.props;
+const path = `/work/${p.slug}/`;
+const origin = 'https://thepeninsularcompany.com';
+const next = projects[(projects.findIndex(x => x.slug === p.slug) + 1) % projects.length];
+const graph = {
+  '@context': 'https://schema.org', '@graph': [
+    {'@type': 'WebPage', '@id': `${origin}${path}#webpage`, url: `${origin}${path}`, name: `${p.name}: ${p.feature}`, description: p.description,
+      author: {'@type': 'Person', name: 'Joe Lint', url: 'https://joelint.com'},
+      about: {'@type': 'Organization', name: p.name, url: p.url},
+      publisher: {'@id': `${origin}/#organization`},
+      primaryImageOfPage: {'@type': 'ImageObject', url: `${origin}/images/portfolio/${p.image}.jpg`, width: p.width, height: p.height}},
+    {'@type': 'BreadcrumbList', itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'The Peninsular Company', item: `${origin}/`},
+      {'@type': 'ListItem', position: 2, name: p.name, item: `${origin}${path}`},
+    ]},
+  ],
+};
+---
+<Base title={`${p.name}: ${p.feature} — The Peninsular Company`} description={p.description} canonical={`${origin}${path}`} og={{url:`${origin}${path}`, title:`${p.name} — The Peninsular Company`, description:p.description, image:`${origin}/images/portfolio/${p.image}.jpg`, width:String(p.width), height:String(p.height), alt:p.caption}} skip={{to:'#main',text:'Skip to project'}}>
+  <Fragment slot="head"><script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} /></Fragment>
+  <main id="main" class="project">
+    <article class="wrap" aria-labelledby="project-title">
+      <p class="back small"><a href="/#portfolio">Selected work</a></p>
+      <div class="grid project-head">
+        <div class="project-title">
+          <img class="project-case-logo" src={`/images/portfolio/logos/${p.logo}`} alt="" width="200" height="64" />
+          <h1 id="project-title">{p.name}</h1>
+          <p class="deck">{p.deck}</p>
+        </div>
+        <dl class="facts small">
+          <div><dt>Industry</dt><dd>{p.industry}</dd></div>
+          <div><dt>Scope</dt><dd>{p.scope}</dd></div>
+          <div><dt>Role</dt><dd>{p.credit}</dd></div>
+          <div><dt>Website</dt><dd><a class="link" href={p.url}>{p.host}</a></dd></div>
+        </dl>
+      </div>
+      <figure class="feature-view">
+        <div class="screen-address">{p.host} <span>{p.feature}</span></div>
+        <a href={p.links[0].href} aria-label={`${p.links[0].label} on ${p.host}`}>
+          <img src={`/images/portfolio/${p.image}.jpg`} srcset={`/images/portfolio/${p.image}-768.jpg 768w, /images/portfolio/${p.image}.jpg 1280w`} sizes="(max-width: 1280px) 100vw, 1200px" alt={p.caption} width={p.width} height={p.height} decoding="async" />
+        </a>
+        <figcaption>{p.caption} <a class="link capture-original" href={`/images/portfolio/${p.image}.jpg`}>View full-size screenshot</a></figcaption>
+      </figure>
+      <div class="project-live-links">{p.links.map(link => <a class="link" href={link.href}>{link.label}</a>)}</div>
+      <div class="grid story">
+        <p class="summary">{p.summary}</p>
+        <ul class="points" role="list">{p.points.map(point => <li>{point}</li>)}</ul>
+      </div>
+      {p.extra && <figure class="feature-view feature-view-secondary">
+        <div class="screen-address">{p.host} <span>AIMWC course program</span></div>
+        <img src={`/images/portfolio/${p.extra.image}.jpg`} alt={p.extra.caption} width={p.extra.width} height={p.extra.height} loading="lazy" decoding="async" />
+        <figcaption>{p.extra.caption} <a class="link capture-original" href={`/images/portfolio/${p.extra.image}.jpg`}>View full-size screenshot</a></figcaption>
+      </figure>}
+      <p class="more small"><a class="link" href="/#portfolio">All selected work</a><a class="link" href={`/work/${next.slug}/`}>Next: {next.name}</a></p>
+    </article>
+  </main>
+</Base>

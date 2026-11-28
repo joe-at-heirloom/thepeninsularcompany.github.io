@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import {projects} from '../data/projects';
 ---
 <Base
     title="The Peninsular Company — Independent Products & Client Services"
@@ -798,33 +799,29 @@ import Base from '../layouts/Base.astro';
                     <p class="section-label">Work</p>
                     <div class="section-body">
                         <h2 id="portfolio-title" class="section-title">Selected work</h2>
-                        <p class="section-intro">Brands, websites, and marketing by Joe Lint, for independent clients and in his role at Lotus International.</p>
+                        <p class="section-intro">Websites that give people something useful to do: design a sign, build a manufacturing program, play through a process, check a draft, or sit in with a band.</p>
                     </div>
-                    <ul class="projects" role="list">
-                        <li class="card">
-                            <span class="shot" style="--tone: #1F3068"><img src="images/portfolio/hunt-sign-website-768.jpg" srcset="images/portfolio/hunt-sign-website-768.jpg 768w, images/portfolio/hunt-sign-website.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 760px) 45vw, (max-width: 1000px) 46vw, (max-width: 1280px) 22vw, 282px" alt="" width="768" height="516" loading="lazy" decoding="async"></span>
-                            <h3><a href="work/hunt-sign/">Hunt Sign Co.</a></h3>
-                            <p class="kind small muted">Commercial signs</p>
-                            <p class="note">Website, copywriting, and search optimization for a client of the company.</p>
-                        </li>
-                        <li class="card">
-                            <span class="shot" style="--tone: #2E3844"><img src="images/portfolio/lotus-international-website-768.jpg" srcset="images/portfolio/lotus-international-website-768.jpg 768w, images/portfolio/lotus-international-website.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 760px) 45vw, (max-width: 1000px) 46vw, (max-width: 1280px) 22vw, 282px" alt="" width="768" height="516" loading="lazy" decoding="async"></span>
-                            <h3><a href="work/lotus-international/">Lotus International</a></h3>
-                            <p class="kind small muted">Contract manufacturing</p>
-                            <p class="note">Branding, website, and marketing, in-house at Lotus International.</p>
-                        </li>
-                        <li class="card">
-                            <span class="shot" style="--tone: #B44A4B"><img src="images/portfolio/clark-waterproofing-website-768.jpg" srcset="images/portfolio/clark-waterproofing-website-768.jpg 768w, images/portfolio/clark-waterproofing-website.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 760px) 45vw, (max-width: 1000px) 46vw, (max-width: 1280px) 22vw, 282px" alt="" width="768" height="516" loading="lazy" decoding="async"></span>
-                            <h3><a href="work/clark-waterproofing/">Clark Basement Waterproofing</a></h3>
-                            <p class="kind small muted">Home services</p>
-                            <p class="note">Branding, website, paid advertising, and direct mail for an independent client.</p>
-                        </li>
-                        <li class="card">
-                            <span class="shot" style="--tone: #586A80"><img src="images/portfolio/trialassure-website-768.jpg" srcset="images/portfolio/trialassure-website-768.jpg 768w, images/portfolio/trialassure-website.jpg 1280w" sizes="(max-width: 520px) 100vw, (max-width: 760px) 45vw, (max-width: 1000px) 46vw, (max-width: 1280px) 22vw, 282px" alt="" width="768" height="516" loading="lazy" decoding="async"></span>
-                            <h3><a href="work/trialassure/">TrialAssure</a></h3>
-                            <p class="kind small muted">Life sciences</p>
-                            <p class="note">Branding and website, with marketing input, for Lotus International&rsquo;s sister company.</p>
-                        </li>
+                    <ul class="portfolio-grid" role="list">
+                        {projects.map(project => <li class="portfolio-card">
+                            <div class="portfolio-identity">
+                                <img class="portfolio-logo" src={`/images/portfolio/logos/${project.logo}`} alt="" width="200" height="56" loading="lazy" />
+                                <h3><a href={`/work/${project.slug}/`}>{project.name}</a></h3>
+                                <p class="portfolio-industry">{project.industry}</p>
+                            </div>
+                            <figure class="portfolio-screen">
+                                <div class="screen-address">{project.host}</div>
+                                <a href={`/work/${project.slug}/`} aria-label={`See the ${project.name} project`}>
+                                    <img src={`/images/portfolio/${project.image}.jpg`} srcset={`/images/portfolio/${project.image}-768.jpg 768w, /images/portfolio/${project.image}.jpg 1280w`} sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 588px" alt={project.caption} width={project.width} height={project.height} loading="lazy" decoding="async" />
+                                </a>
+                                <figcaption>{project.caption}</figcaption>
+                            </figure>
+                            <div class="portfolio-description">
+                                <h4>{project.feature}</h4>
+                                <p>{project.description}</p>
+                                <p class="portfolio-credit">{project.credit}</p>
+                            </div>
+                            <p class="portfolio-actions"><a class="link" href={`/work/${project.slug}/`}>View the project</a><a class="link" href={project.links[0].href}>{project.links[0].label}</a></p>
+                        </li>)}
                     </ul>
                 </div>
             </div>

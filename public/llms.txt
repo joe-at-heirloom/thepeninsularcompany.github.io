@@ -12,10 +12,11 @@ Every client engagement has a fixed scope and a fixed price, quoted before work 
 
 ## Selected work
 
-- [Hunt Sign Co.](https://thepeninsularcompany.com/work/hunt-sign/): Website, copywriting, and search optimization for a family-run commercial sign shop in Berkley, Michigan.
-- [Lotus International](https://thepeninsularcompany.com/work/lotus-international/): Branding, website, and marketing for a contract manufacturer in Canton, Michigan. In-house work by Joe Lint.
-- [Clark Basement Waterproofing](https://thepeninsularcompany.com/work/clark-waterproofing/): Branding, website, paid advertising, and direct mail for a family-owned company in Mount Clemens, Michigan.
-- [TrialAssure](https://thepeninsularcompany.com/work/trialassure/): Branding and website for a maker of clinical trial software in Canton, Michigan.
+- [Hunt Sign Co.](https://thepeninsularcompany.com/work/hunt-sign/): Website and live sign designer. Enter a name and preview it across sign types before a quote request. Client work.
+- [Lotus International](https://thepeninsularcompany.com/work/lotus-international/): Branding, website, and the visual Build a Program manufacturing wizard. In-house work by Joe Lint.
+- [Clark Basement Waterproofing](https://thepeninsularcompany.com/work/clark-waterproofing/): Branding, website, the Beat the Storm browser game, paid advertising, and direct mail. Independent client work.
+- [TrialAssure](https://thepeninsularcompany.com/work/trialassure/): Branding, website, a plain-language readability grading tool, and the AIMWC course-program experience. Work for Lotus International’s sister company.
+- [Johnny Rhoades](https://thepeninsularcompany.com/work/johnny-rhoades/): Website for Joe Lint’s cousin, a Detroit blues guitarist and singer, with a playable blues simulator, show pages, and a press kit.
 
 ## Products
 
