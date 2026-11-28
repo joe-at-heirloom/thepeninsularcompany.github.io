@@ -23,7 +23,7 @@ Every client engagement has a fixed scope and a fixed price, quoted before work 
 - [Heirloom](https://heirloomapp.io): A home inventory app for iPhone and the web that builds an inventory an insurer can use.
 - Theca: Auction management software for regional fine and decorative arts auction houses. Opens in 2027.
 - Docent: A museum guide that recognizes paintings, remembers what you loved, and builds a taste profile with every visit. Coming soon.
-- Make: An artist studio record for works, editions, exhibitions, sales, gallery consignments, and certificates of authenticity. Coming soon.
+- Make: A planned workspace for artists and galleries: works, portfolios, exhibitions, consignments, sales, clear agreements, and transparent proceeds. Coming soon.
 - [The Peninsular Atlas](https://atlas.thepeninsularcompany.com/): An interactive atlas of world history with historical records and cultural movements.
 - [Codekeeper](https://codekeeper.app): Meetings, dues, a website, and continuing-education records for Michigan building-official associations.
 
@@ -33,3 +33,7 @@ Every client engagement has a fixed scope and a fixed price, quoted before work 
 - [Privacy](https://thepeninsularcompany.com/privacy/)
 - [Terms](https://thepeninsularcompany.com/terms/)
 - [Brand](https://thepeninsularcompany.com/brand/): Logos, colors, and the identity standard.
+
+## The Salon
+
+Daily Canvas, Heirloom, Theca, Docent, and Make serve different parts of a life with art. Each is an independent product. Optional connections that help people reuse artwork records are planned; shared accounts or purchases across the family are not required. Docent and Make are coming soon.
