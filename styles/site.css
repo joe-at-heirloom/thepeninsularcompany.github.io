@@ -237,13 +237,13 @@ main > section { padding-top: 112px; scroll-margin-top: -80px; }
 .meta span { display: block; }
 
 /* ---------- The Salon: the art apps ---------- */
-/* Four frames hung from one picture rail, each with a museum wall label beneath it.
-   A frame is the app's color; the empty one is the app still in the studio. */
+/* Five frames hung from one picture rail, each with a museum wall label beneath it.
+   A frame is the app's color; empty frames are the apps still in the studio. */
 .salon { grid-column: 1 / -1; margin-top: 44px; }
 .rail { height: 0; border-top: 1px solid var(--ink); position: relative; }
 .frames {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0 24px;
     list-style: none;
     margin: 0;
@@ -619,7 +619,7 @@ h2.section-label { font-family: var(--font); }
     .works { margin-top: 20px; }
     #art { break-before: page; }
     .canvas { box-shadow: 0 0 0 7px #fff, 0 0 0 8px var(--ink); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    .frames { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .frames { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .section-title { font-size: 26px; }
     .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0; border: 0; }
     .card { display: block; padding: 0; border: 0; }
