@@ -24,7 +24,7 @@ Every client engagement has a fixed scope and a fixed price, quoted before work 
 - Theca: Auction management software for regional fine and decorative arts auction houses. Opens in 2027.
 - Docent: A museum guide that recognizes paintings, remembers what you loved, and builds a taste profile with every visit. Coming soon.
 - Make: An artist studio record for works, editions, exhibitions, sales, gallery consignments, and certificates of authenticity. Coming soon.
-- [The Peninsular Atlas](https://world.thepeninsularcompany.com/): An interactive atlas of world history with historical records and cultural movements.
+- [The Peninsular Atlas](https://atlas.thepeninsularcompany.com/): An interactive atlas of world history with historical records and cultural movements.
 - [Codekeeper](https://codekeeper.app): Meetings, dues, a website, and continuing-education records for Michigan building-official associations.
 
 ## Company
