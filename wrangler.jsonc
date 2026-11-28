@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // thepeninsularcompany.com as static files on Cloudflare Workers. `npm run deploy` builds and uploads dist/.
+  "name": "thepeninsularcompany",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get dist/404.html with a 404 status.
+    "not_found_handling": "404-page",
+    // /detroit redirects to /detroit/, the canonical address.
+    "html_handling": "auto-trailing-slash"
+  },
+  // The preview address, thepeninsularcompany.thepenco.workers.dev. public/_headers keeps it out of search.
+  "workers_dev": true
+  // The live domains go here at cutover (see README, "Moving the domain"):
+  // "routes": [
+  //   {"pattern": "thepeninsularcompany.com", "custom_domain": true},
+  //   {"pattern": "www.thepeninsularcompany.com", "custom_domain": true}
+  // ]
+}

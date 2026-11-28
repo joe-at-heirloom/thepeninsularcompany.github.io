@@ -1,0 +1,4 @@
+# Inkblotter moved to joelint.com in November 2026. Browsers keep any #fragment across these redirects.
+/app/inkblotter /app/inkblotter/ 301
+/app/inkblotter/ https://joelint.com/apps/inkblotter/ 301
+/app/inkblotter/* https://joelint.com/apps/inkblotter/:splat 301

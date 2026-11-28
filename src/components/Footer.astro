@@ -1,0 +1,27 @@
+---
+// The page's one pine field: the white signature, the legal name, the state motto, and the small links.
+interface Props {
+    /** Marks the footer link for the page you are on. */
+    current?: 'privacy' | 'terms';
+}
+const {current} = Astro.props;
+const here = (page: string) => (current === page ? 'page' : undefined);
+---
+    <footer>
+        <div class="wrap grid foot small">
+            <div>
+                <img class="mark-line" src="/brand/logo/peninsular-logo-line-white.svg" alt="The Peninsular Company" width="349" height="78" decoding="async">
+                <p class="legal">The Peninsular Company, LLC</p>
+                <p class="quiet">Detroit, Michigan</p>
+            </div>
+            <div>
+                <p class="motto">If you seek a pleasant peninsula, look about you.</p>
+            </div>
+            <div>
+                <p><a href="/privacy/" aria-current={here('privacy')}>Privacy</a><span class="sep"></span><a href="/terms/" aria-current={here('terms')}>Terms</a><span class="sep"></span><a href="/brand/">Brand</a></p>
+                <p class="quiet">&copy; <span id="year">2026</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script is:inline>document.getElementById('year').textContent = new Date().getFullYear();</script>

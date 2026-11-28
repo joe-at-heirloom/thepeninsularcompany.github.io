@@ -1,0 +1,9 @@
+# Every page and file.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'none'
+
+# The workers.dev address serves the same site for previews. Only thepeninsularcompany.com is to be indexed.
+https://thepeninsularcompany.thepenco.workers.dev/*
+  X-Robots-Tag: noindex

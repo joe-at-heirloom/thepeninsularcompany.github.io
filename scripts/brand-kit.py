@@ -3,12 +3,13 @@
 
 The source signatures are synchronized into the public pages and exports:
 the stacked and compact logos (outlined Archivo), the solid green block,
-and the line drawing of the lake. Run from the repo root:
+and the line drawing of the lake. The site's files are in public/ (served as is) and src/ (the Astro
+pages). Run from the repo root:
 
     python3 scripts/brand-kit.py
 
 Needs rsvg-convert (brew install librsvg), fontTools and Pillow (pip), Google
-Chrome (for the letterhead PDF) and Poppler for PDF previews. brand/index.html is written by hand
+Chrome (for the letterhead PDF) and Poppler for PDF previews. public/brand/index.html is written by hand
 and is not touched.
 """
 
@@ -26,7 +27,8 @@ from fontTools.svgLib.path import parse_path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'brand'
+PUBLIC = ROOT / 'public'
+OUT = PUBLIC / 'brand'
 # Playwright's headless shell exits when the PDF is written; full Chrome sometimes lingers.
 CHROMES = sorted(Path.home().glob('Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell'))
 CHROME = str(CHROMES[-1]) if CHROMES else '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -42,7 +44,7 @@ NIGHT_GROUND = '#141C2E'
 NIGHT_LINE = '#D6D2C7'
 LANTERN = '#F0B54A'
 
-HTML = (ROOT / 'index.html').read_text()
+HTML = (ROOT / 'src' / 'pages' / 'index.astro').read_text()
 
 
 def run(*cmd):
@@ -61,8 +63,8 @@ def fmt(v):
 def sync_identity():
     """Keep the public-page signatures equal to the editable SVG masters."""
     masters = {kind: (OUT / 'source' / ('peninsular-signature-%s.svg' % kind)).read_text() for kind in ('line', 'stacked')}
-    pages = [ROOT / name for name in ('index.html', '404.html', 'privacy/index.html', 'terms/index.html')]
-    pages += list((ROOT / 'work').glob('*/index.html'))
+    # The signature is drawn once, in the header component; any page that inlines a copy is kept in step too.
+    pages = sorted((ROOT / 'src').rglob('*.astro'))
     for page in pages:
         current = page.read_text()
         updated = current
@@ -145,7 +147,7 @@ def icon_svg(scale=1.0):
 
 
 def build_icons():
-    write(ROOT / 'favicon.svg', icon_svg())
+    write(PUBLIC / 'favicon.svg', icon_svg())
     icon = OUT / 'icon' / 'peninsular-icon.svg'
     write(icon, icon_svg())
     for size in (1024, 512, 180):
@@ -158,12 +160,12 @@ def build_icons():
     run('rsvg-convert', '-w', '1024', '-h', '1024', '-o', str(avatar.with_suffix('.png')), str(avatar))
 
     # The website and downloadable identity share the same source icon.
-    run('rsvg-convert', '-w', '180', '-h', '180', '-o', str(ROOT / 'apple-touch-icon.png'), str(icon))
+    run('rsvg-convert', '-w', '180', '-h', '180', '-o', str(PUBLIC / 'apple-touch-icon.png'), str(icon))
     with tempfile.TemporaryDirectory() as tmp:
         png = Path(tmp) / 'favicon.png'
         run('rsvg-convert', '-w', '256', '-h', '256', '-o', str(png), str(icon))
         with Image.open(png) as im:
-            im.save(ROOT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+            im.save(PUBLIC / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
 
 
 # ---------- The lake ----------
@@ -243,7 +245,7 @@ def build_lake():
 # ---------- Stationery ----------
 
 def font_url():
-    return (ROOT / 'fonts' / 'inter-tight-latin.woff2').as_uri()
+    return (PUBLIC / 'fonts' / 'inter-tight-latin.woff2').as_uri()
 
 
 def build_letterhead():
@@ -398,15 +400,15 @@ Open index.html for the interactive brand guide, including logo previews.
 The Peninsular Company, LLC / Detroit, Michigan
 https://thepeninsularcompany.com
 ''')
-    licenses = 'INTER TIGHT\n\n' + (ROOT / 'fonts' / 'OFL.txt').read_text() + '\n\nARCHIVO\n\n' + (ROOT / 'fonts' / 'Archivo-OFL.txt').read_text()
+    licenses = 'INTER TIGHT\n\n' + (PUBLIC / 'fonts' / 'OFL.txt').read_text() + '\n\nARCHIVO\n\n' + (PUBLIC / 'fonts' / 'Archivo-OFL.txt').read_text()
     write(OUT / 'TYPE-LICENSE.txt', '\n'.join(line.rstrip() for line in licenses.splitlines()) + '\n')
     # Make the guide usable after extraction, with its font and all previews local.
     guide = (OUT / 'index.html').read_text()
     guide = guide.replace('/fonts/', 'fonts/')
     guide = re.sub(r'\s*<link rel="preload"[^>]+>', '', guide)
-    font_data = base64.b64encode((ROOT / 'fonts' / 'inter-tight-latin.woff2').read_bytes()).decode('ascii')
+    font_data = base64.b64encode((PUBLIC / 'fonts' / 'inter-tight-latin.woff2').read_bytes()).decode('ascii')
     guide = guide.replace('url(fonts/inter-tight-latin.woff2)', 'url(data:font/woff2;base64,%s)' % font_data)
-    archivo_data = base64.b64encode((ROOT / 'fonts' / 'archivo-latin.ttf').read_bytes()).decode('ascii')
+    archivo_data = base64.b64encode((PUBLIC / 'fonts' / 'archivo-latin.ttf').read_bytes()).decode('ascii')
     guide = guide.replace('url(fonts/archivo-latin.ttf)', 'url(data:font/ttf;base64,%s)' % archivo_data)
     guide = guide.replace('href="/favicon.svg"', 'href="icon/peninsular-icon.svg"')
     guide = guide.replace('href="/apple-touch-icon.png"', 'href="icon/peninsular-icon-180.png"')
@@ -422,10 +424,10 @@ https://thepeninsularcompany.com
         for name in ('README.txt', 'TYPE-LICENSE.txt'):
             archive.write(OUT / name, name)
         archive.writestr('index.html', guide)
-        archive.write(ROOT / 'fonts' / 'inter-tight-latin.woff2', 'fonts/inter-tight-latin.woff2')
-        archive.write(ROOT / 'fonts' / 'OFL.txt', 'fonts/OFL.txt')
-        archive.write(ROOT / 'fonts' / 'archivo-latin.ttf', 'fonts/archivo-latin.ttf')
-        archive.write(ROOT / 'fonts' / 'Archivo-OFL.txt', 'fonts/Archivo-OFL.txt')
+        archive.write(PUBLIC / 'fonts' / 'inter-tight-latin.woff2', 'fonts/inter-tight-latin.woff2')
+        archive.write(PUBLIC / 'fonts' / 'OFL.txt', 'fonts/OFL.txt')
+        archive.write(PUBLIC / 'fonts' / 'archivo-latin.ttf', 'fonts/archivo-latin.ttf')
+        archive.write(PUBLIC / 'fonts' / 'Archivo-OFL.txt', 'fonts/Archivo-OFL.txt')
 
 
 def build_share_image():
@@ -448,8 +450,8 @@ h1 { position: absolute; left: 72px; top: 172px; margin: 0; color: %(ink)s;
 <div class="logo">%(logo)s</div>
 <h1>Helping businesses<br>work better and grow.</h1>
 %(lake)s
-</body></html>""" % {'font': (ROOT / 'fonts' / 'archivo-display.woff2').as_uri(), 'ground': GROUND, 'ink': INK, 'logo': logo, 'lake': card_lake}
-    out = ROOT / 'og-image.png'
+</body></html>""" % {'font': (PUBLIC / 'fonts' / 'archivo-display.woff2').as_uri(), 'ground': GROUND, 'ink': INK, 'logo': logo, 'lake': card_lake}
+    out = PUBLIC / 'og-image.png'
     with tempfile.TemporaryDirectory() as tmp:
         src, shot = Path(tmp) / 'share.html', Path(tmp) / 'share@2x.png'
         src.write_text(page)
@@ -481,7 +483,7 @@ if __name__ == '__main__':
     build_signature()
     build_share_image()
     from brand_standards import build_standards
-    build_standards(ROOT, OUT, CHROME)
+    build_standards(PUBLIC, OUT, CHROME)
     build_zip()
     for p in sorted(OUT.rglob('*')):
         if p.is_file():

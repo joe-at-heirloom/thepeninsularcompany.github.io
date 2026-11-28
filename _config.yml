@@ -1,6 +1,0 @@
-# GitHub Pages builds this site with Jekyll. Keep the legal-sync tooling
-# (legal/, scripts/) and the README in the repo but off the published site.
-exclude:
-  - legal
-  - scripts
-  - README.md

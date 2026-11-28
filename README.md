@@ -8,7 +8,7 @@ Company site for The Peninsular Company, LLC, a privately held company in Detroi
 
 The home page says each thing once, in this order:
 
-- **Header**: the compact signature (a solid pine-green block, #234B40, with the Archivo wordmark) and six links. On a phone the links take their own row; there is no menu button.
+- **Header**: the compact signature (a solid pine-green block, #234B40, with the Archivo wordmark) and six links, the same on every page (on the home page they stay on the page; elsewhere they lead back to its sections). On a phone the links take their own row; there is no menu button.
 - **Hero**: the headline, one statement, one link to Contact.
 - **The lake**: a line drawing across the full width of the page, directly under the hero, looking across the water at the east end of Belle Isle. On the left is the William Livingstone Memorial Lighthouse (Albert Kahn, architect; Géza Maróti, sculptor; 1930), drawn from measured proportions. In the middle is a freighter; to the right is open water. The drawing is pinned to its left edge and never taller than half its width, so a phone still shows the lighthouse and the whole freighter. It is drawn as the place is at that moment, and it carries no caption:
   - **The hour.** Afternoon, golden hour, sunset, blue hour, and night, with the sun and moon placed where they actually are. After dark the lighthouse lamp blinks the way the Coast Guard lists it (occulting white, 4 s).
@@ -27,11 +27,11 @@ Keep it this spare. A new sentence should replace one, not join it. Screenshots 
 
 ## Adding a work
 
-**A venture:** copy an `<li class="work">` in `index.html`, give it the next number and a color in `style="--c: #..."`, and fill in its links. Each small link carries an `aria-label` naming the venture ("Support for Heirloom"), so change those to the new name too. Use `class="no outlined small"` for a very light color so the marker still shows.
+**A venture:** copy an `<li class="work">` in `src/pages/index.astro`, give it the next number and a color in `style="--c: #..."`, and fill in its links. Each small link carries an `aria-label` naming the venture ("Support for Heirloom"), so change those to the new name too. Use `class="no outlined small"` for a very light color so the marker still shows.
 
 **An art app:** copy an `<li class="piece">` in the Salon, set `--c` (the frame's color) and `--on` (the verb's color), and fill in the verb, the medium line, and the wall label. Add `wip` to the class for an app that isn't out yet.
 
-**A client project:** copy a folder under `work/`, change its title, facts, summary, three points, and images, and add an `<li class="card">` to the Work list in `index.html`. Each project needs three images in `images/portfolio/`: `name-website.jpg` (1280 × 860), `name-website-768.jpg` (the same, 768 × 516, for the home page card), and `name-mobile.jpg` (390 × 844). Keep the credit accurate: say whose work it was and in what role. Add the page to `sitemap.xml`.
+**A client project:** copy a folder under `src/pages/work/`, change its title, facts, summary, three points, and images, and add an `<li class="card">` to the Work list in `src/pages/index.astro`. Each project needs three images in `public/images/portfolio/`: `name-website.jpg` (1280 × 860), `name-website-768.jpg` (the same, 768 × 516, for the home page card), and `name-mobile.jpg` (390 × 844). Keep the credit accurate: say whose work it was and in what role. Add the page to `public/sitemap.xml`.
 
 ## Search pages
 
@@ -47,43 +47,52 @@ Rules for these pages:
 
 - Say only what is true and shown: every claim points at a project under `work/` or at a fact on the home page. No prices, results, or client names that are not already public.
 - The questions on the page and the `FAQPage` block in the page's structured data must match word for word. Change both together.
-- The home page links to all three from one sentence under Services, and a work page links to its service page from the Industry fact where there is one. A new page needs a link from the home page, a line in `sitemap.xml`, and a line in `llms.txt`.
+- The home page links to all three from one sentence under Services, and a work page links to its service page from the Industry fact where there is one. A new page needs a link from the home page, a line in `public/sitemap.xml`, and a line in `public/llms.txt`.
 
-`llms.txt` at the root is a plain summary of the company, its services, work, and products for AI assistants. Keep it in step with the home page.
+`public/llms.txt` (served at `/llms.txt`) is a plain summary of the company, its services, work, and products for AI assistants. Keep it in step with the home page.
 
 Structured data: every page carries a JSON-LD `@graph`. The company is one `Organization` with the id `https://thepeninsularcompany.com/#organization`; the service pages add `Service`, `BreadcrumbList`, and `FAQPage`; the work pages add `WebPage` and `BreadcrumbList`.
 
 ## The apps' legal pages
 
-`legal/company.json` holds the company facts every app's privacy policy and terms share (legal name, where, which law governs). Change it and push: the **Legal sync** workflow updates and publishes every app site. See [legal/README.md](legal/README.md). `_config.yml` keeps `legal/` and `scripts/` off the published site.
+`legal/company.json` holds the company facts every app's privacy policy and terms share (legal name, where, which law governs). Change it and push: the **Legal sync** workflow updates and publishes every app site. See [legal/README.md](legal/README.md). Neither folder is published: only `public/` and the built pages are.
 
-## Inkblotter redirects
+## Redirects and headers
 
-`app/inkblotter/` holds four redirect pages (the page, support, privacy, terms) that send visitors to Inkblotter's pages at joelint.com/apps/inkblotter/, where they moved on November 7, 2026. They exist so App Store links registered before the move keep working.
+`public/_redirects` sends `/app/inkblotter/` and its support, privacy, and terms pages to joelint.com/apps/inkblotter/ with permanent (301) redirects. Inkblotter's pages moved there on November 7, 2026; the redirects keep App Store links registered before the move working. Browsers carry any `#fragment` across.
+
+`public/_headers` adds three security headers to every response and marks the workers.dev preview address `noindex`.
 
 ## Brand kit
 
-`brand/` holds six signature variants, icons, lake illustrations, social covers, letterhead, a two-sided business card, email signatures, and a six-page identity standard. The interactive guide at `/brand/` is linked from the footer and marked `noindex`. The ZIP includes a working offline guide, the licensed fonts, source vectors, and usage notes.
+`public/brand/` holds six signature variants, icons, lake illustrations, social covers, letterhead, a two-sided business card, email signatures, and a six-page identity standard. The interactive guide at `/brand/` is linked from the footer and marked `noindex`. The ZIP includes a working offline guide, the licensed fonts, source vectors, and usage notes.
 
-`brand/source/` is the source of truth for the solid block and outlined signatures. `index.html` owns the lake drawing and its sky behavior. Shared identity tokens and display typography live in `styles/brand.css`; every page's layout lives in `styles/site.css`.
+`public/brand/source/` is the source of truth for the solid block and outlined signatures. `src/pages/index.astro` owns the lake drawing and its sky behavior. Shared identity tokens and display typography live in `public/styles/brand.css`; every page's layout lives in `public/styles/site.css`.
 
 ```sh
 python3 scripts/brand-kit.py
 ```
 
-The generator synchronizes the master signatures into the public pages, then creates the logo, icon, social, and stationery exports, PDFs, and ZIP. It needs `rsvg-convert` and `pdftoppm` (Homebrew librsvg and poppler), Python fontTools and Pillow, and Chrome or Playwright's headless shell. `scripts/brand_standards.py` lays out the identity standard and business card. The brand guide HTML is maintained by hand.
+The generator synchronizes the master signature into `src/components/Header.astro`, then creates the logo, icon, social, and stationery exports, PDFs, and ZIP. It needs `rsvg-convert` and `pdftoppm` (Homebrew librsvg and poppler), Python fontTools and Pillow, and Chrome or Playwright's headless shell. `scripts/brand_standards.py` lays out the identity standard and business card. The brand guide HTML is maintained by hand.
 
 The supplied colors are RGB. Letterhead is US Letter; cards are 3.5 × 2 inches, without bleed. Approve stock and a printer's proof before production. The email signature references a hosted logo and should be used only after its assets are published.
 
 ## How the page is built
 
-The site is static HTML with two shared stylesheets and self-hosted fonts. No build step.
+The site is built with [Astro](https://astro.build) into plain static files: no adapter, no client-side framework, nothing running on a server. Astro is used for one thing, a shared shell, so the head, header, and footer are written once.
 
-- `styles/brand.css` is the identity: the two font families, their stand-ins, and the colors (limestone, ink, pine, brick, lake, night).
-- `styles/site.css` is everything else, for every page: the home page, the project pages under `work/`, `privacy/`, `terms/`, and `404.html`. No page carries its own pasted copy of the styles. `brand/index.html`, the brand guide, is the exception: it is self-contained so it also works from the ZIP.
-- The header signature is outlined paths pasted into each page (the generator keeps them equal to `brand/source/`). The footer's white signature is the kit's own file, `brand/logo/peninsular-logo-line-white.svg`.
-- The lake is one inline SVG in `index.html`. The High Lift Pumping Station at Water Works Park was taken out of it on October 2, 2026; leave it out.
-- Three scripts sit in the `<head>` of `index.html`. `ASTRO` works out where the sun and moon are over Detroit (NOAA low-precision sun, Schlyter moon, checked against the April 8, 2024 solar eclipse and the March 14, 2025 lunar eclipse). `SKY` holds the star catalogue and the planets' orbits. `LAKE` turns the hour, the date, and the weather into the lake's colors and settings and sets them before the page first draws, so a visitor at night never sees a flash of the day drawing. It runs again right after the drawing, to place the sun, moon, and stars and to break the water lines, and every 30 seconds after that. The drawing's parts are grouped by name (`isle`, `tower`, `ship`, `water`, `bare`, `clouds`, `rain`, `snow`) so the script and the stylesheet can address them. By day the lake's ground is the page's limestone and its line is the page's ink.
+- `src/layouts/Base.astro` is every page's shell: the head (title, description, canonical, Open Graph, icons, fonts, stylesheets, Google Analytics), the skip link, the header, and the footer. A page passes its own title and description as props, its structured data in `slot="head"`, scripts that must follow the stylesheets in `slot="scripts"`, and end-of-page scripts in `slot="end"`.
+- `src/components/Header.astro` holds the signature and the six section links; `src/components/Footer.astro` holds the pine footer.
+- `src/pages/` has one `.astro` file per page, in the same folders as the addresses (`src/pages/work/hunt-sign/index.astro` is `/work/hunt-sign/`). `404.astro` builds `404.html`.
+- `public/` is copied to the site as is: styles, fonts, images, the brand kit, icons, `robots.txt`, `sitemap.xml`, `llms.txt`, the IndexNow key, `_redirects`, and `_headers`. `public/brand/index.html` is the hand-written brand guide and does not use the layout.
+- Every `<script>` is written `is:inline`. Without it Astro bundles a script into a deferred module, and the lake's head scripts would run after the first paint, flashing the daytime drawing before the real sky.
+- Nothing outside `public/` and `src/pages/` is published, so `README.md`, `legal/`, `scripts/`, and `strategy/` stay private by construction. Never deploy the repository folder itself.
+
+- `public/styles/brand.css` is the identity: the two font families, their stand-ins, and the colors (limestone, ink, pine, brick, lake, night).
+- `public/styles/site.css` is everything else, for every page: the home page, the project and search pages, privacy, terms, and the 404 page. No page carries its own pasted copy of the styles. `public/brand/index.html`, the brand guide, is the exception: it is self-contained so it also works from the ZIP.
+- The header signature is outlined paths in `src/components/Header.astro` (the generator keeps them equal to `public/brand/source/`). The footer's white signature is the kit's own file, `public/brand/logo/peninsular-logo-line-white.svg`.
+- The lake is one inline SVG in `src/pages/index.astro`. The High Lift Pumping Station at Water Works Park was taken out of it on October 2, 2026; leave it out.
+- Three scripts sit in the `<head>` of the home page (`slot="scripts"` in `src/pages/index.astro`). `ASTRO` works out where the sun and moon are over Detroit (NOAA low-precision sun, Schlyter moon, checked against the April 8, 2024 solar eclipse and the March 14, 2025 lunar eclipse). `SKY` holds the star catalogue and the planets' orbits. `LAKE` turns the hour, the date, and the weather into the lake's colors and settings and sets them before the page first draws, so a visitor at night never sees a flash of the day drawing. It runs again right after the drawing, to place the sun, moon, and stars and to break the water lines, and every 30 seconds after that. The drawing's parts are grouped by name (`isle`, `tower`, `ship`, `water`, `bare`, `clouds`, `rain`, `snow`) so the script and the stylesheet can address them. By day the lake's ground is the page's limestone and its line is the page's ink.
 
 `site.css` ends with three blocks worth knowing about:
 
@@ -91,49 +100,61 @@ The site is static HTML with two shared stylesheets and self-hosted fonts. No bu
 - **High contrast** hands the signature and the lake the system's colors when Windows high contrast (or any forced-color theme) is on.
 - **Paper** is the print version, for anyone who files the page as a PDF: white ground, the lake as the day drawing, the name and the lake on page one, work and services on page two, and a footer that reads without its pine field.
 
-**Fonts.** Archivo is the display face, used only at width 94 and weights 500 to 700, so the site serves `fonts/archivo-display.woff2`, cut to exactly that (30 KB). `fonts/archivo-latin.ttf` is the full file; the brand kit generator and the ZIP use it, the site does not. Inter Tight is for reading and labels. Until either font loads, Helvetica or Arial stands in at its width (the `Fallback` faces in `brand.css`), so lines do not rewrap when it arrives. Neither font has arrow glyphs, so the site does not use arrows.
+**Fonts.** Archivo is the display face, used only at width 94 and weights 500 to 700, so the site serves `public/fonts/archivo-display.woff2`, cut to exactly that (30 KB). `public/fonts/archivo-latin.ttf` is the full file; the brand kit generator and the ZIP use it, the site does not. Inter Tight is for reading and labels. Until either font loads, Helvetica or Arial stands in at its width (the `Fallback` faces in `brand.css`), so lines do not rewrap when it arrives. Neither font has arrow glyphs, so the site does not use arrows.
 
 **Previewing the lake.** Add `?at=` or `?wx=` to the address to see another time or other weather. With either one, the live weather is not fetched.
 
 ```
-index.html?at=19:30                     today at 7:30 PM, Detroit time
-index.html?at=2027-02-10T14:00          a given date and time (here: ice, bare trees, no freighter)
-index.html?wx=wind:35,rain              wind in km/h, with rain
-index.html?wx=fog:0.8                   fog, from 0 to 1
-index.html?wx=snow&at=2027-01-20T15:30  snow on a January afternoon
-index.html?wx=cloud:1                   overcast; wx=clear for none of it
+/?at=19:30                     today at 7:30 PM, Detroit time
+/?at=2027-02-10T14:00          a given date and time (here: ice, bare trees, no freighter)
+/?wx=wind:35,rain              wind in km/h, with rain
+/?wx=fog:0.8                   fog, from 0 to 1
+/?wx=snow&at=2027-01-20T15:30  snow on a January afternoon
+/?wx=cloud:1                   overcast; wx=clear for none of it
 ```
 
 ## Tech stack
 
 | Layer | What |
 |-------|------|
-| Markup | Static HTML5 pages, inline SVG |
-| Styles | `styles/brand.css` (identity) and `styles/site.css` (every page) |
-| Scripts | Vanilla JS, all inline: sun and moon positions, lake colors |
-| Fonts | Archivo and Inter Tight, served from `fonts/` under SIL Open Font License; logos are outlines |
-| Analytics | None. No cookies, no tracking. One outside request: the weather, from api.weather.gov |
-| Hosting | GitHub Pages |
-| Domain | thepeninsularcompany.com via `CNAME` (DNS on Cloudflare) |
+| Build | Astro 7, static output to `dist/` |
+| Markup | HTML in `.astro` pages on one layout, inline SVG |
+| Styles | `public/styles/brand.css` (identity) and `public/styles/site.css` (every page) |
+| Scripts | Vanilla JS, all inline: sun and moon positions, lake colors, the note form |
+| Fonts | Archivo and Inter Tight, served from `public/fonts/` under SIL Open Font License; logos are outlines |
+| Analytics | Google Analytics (G-62QGR662ZQ). The lake also fetches the weather from api.weather.gov |
+| Hosting | Cloudflare Workers static assets (`wrangler.jsonc`) |
+| Domain | thepeninsularcompany.com, DNS on Cloudflare |
 
 ## Local development
 
-Serve the folder with `python3 -m http.server 4173 --bind 127.0.0.1`, then open `http://127.0.0.1:4173/`. The extracted brand kit also works by opening its `index.html` directly.
+```sh
+npm install
+npm run dev        # Astro's dev server, http://localhost:4321/
+npm run preview    # build, then serve dist/ the way Cloudflare will (redirects, headers, 404), http://localhost:8787/
+```
+
+Needs Node 22.12 or later.
 
 ## Deployment
 
-Pushes to `main` deploy via GitHub Pages from [joe-at-heirloom/thepeninsularcompany.github.io](https://github.com/joe-at-heirloom/thepeninsularcompany.github.io). DNS lives on Cloudflare:
+```sh
+npm run deploy     # astro build, then wrangler deploy
+```
 
-| Type | Name | Content |
-|------|------|---------|
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| CNAME | `www` | `thepeninsularcompany.github.io` |
+This uploads `dist/` to the Worker `thepeninsularcompany` on Joe's Cloudflare account (Wrangler is signed in on his Mac). The Worker also answers at thepeninsularcompany.thepenco.workers.dev, which is kept out of search.
 
-Keep these set to **DNS only** (grey cloud) so GitHub can issue and renew the HTTPS certificate. **Enforce HTTPS** is on in the repo's Pages settings.
+### Moving the domain from GitHub Pages
+
+Until this is done, GitHub Pages still serves thepeninsularcompany.com from `main`, so this branch must not be merged to `main` before the domain moves: GitHub would publish the unbuilt source.
+
+1. `npm run deploy` and check the workers.dev address.
+2. In Cloudflare DNS, delete the four `@` A records, the four `@` AAAA records (185.199.x.153 and 2606:50c0:800x::153), and the `www` CNAME to `thepeninsularcompany.github.io`. Leave everything else alone: the iCloud MX records, the SPF and `apple-domain` TXT records, and the `world` subdomain.
+3. Uncomment `routes` in `wrangler.jsonc` and `npm run deploy` again. Wrangler attaches both names to the Worker and Cloudflare issues the certificates.
+4. Add a redirect rule for www to the apex: Rules, Redirect Rules, the "Redirect from WWW to root" template, 301, keep query string.
+5. Add the workers.dev and live hostnames to the Turnstile widget if the note form should work on previews.
+6. Merge to `main`, then turn off GitHub Pages for the repository. In that order: turning Pages off while DNS still pointed at GitHub would leave the domain open for someone else to claim.
 
 ## IndexNow
 
-`19472ee71bcbcc32830436358edc802a.txt` at the root is the IndexNow key. Ahrefs uses it to tell Bing and the other IndexNow engines when pages change. Keep it published.
+`public/19472ee71bcbcc32830436358edc802a.txt` (served at the root) is the IndexNow key. Ahrefs uses it to tell Bing and the other IndexNow engines when pages change. Keep it published.

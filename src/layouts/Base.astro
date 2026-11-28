@@ -1,0 +1,86 @@
+---
+// Every page's shell: the head, the skip link, the header, the page itself, and the footer.
+// Page-specific head markup goes in slot="head" (structured data) and slot="scripts" (after the
+// stylesheets); scripts that belong at the very end of the body go in slot="end".
+// Every <script> on the site is written is:inline, so Astro leaves it exactly where it is. The lake's
+// head scripts must run before the drawing is painted, and a bundled module script would run too late.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+    title: string;
+    description?: string;
+    canonical?: string;
+    robots?: string;
+    og?: {url: string; title: string; description: string; image: string; width: string; height: string; alt: string};
+    /** Adds "Peninsular" as the home-screen name. Every page but the 404 has it. */
+    appleTitle?: boolean;
+    bodyClass?: string;
+    skip?: {to: string; text: string} | null;
+    nav?: boolean;
+    home?: boolean;
+    footer?: boolean;
+    current?: 'privacy' | 'terms';
+}
+const {
+    title, description, canonical, robots, og, appleTitle = true, bodyClass,
+    skip = {to: '#main', text: 'Skip to content'}, nav = true, home = false, footer = true, current,
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-62QGR662ZQ"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-62QGR662ZQ');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{title}</title>
+    {description && <meta name="description" content={description}>}
+    {robots && <meta name="robots" content={robots}>}
+    {canonical && <link rel="canonical" href={canonical}>}
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    {appleTitle && <meta name="apple-mobile-web-app-title" content="Peninsular">}
+    <meta name="theme-color" content="#F1EEE6">
+    <meta name="color-scheme" content="light">
+    {og && (
+    <>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Peninsular Company">
+    <meta property="og:url" content={og.url}>
+    <meta property="og:title" content={og.title}>
+    <meta property="og:description" content={og.description}>
+    <meta property="og:image" content={og.image}>
+    <meta property="og:image:width" content={og.width}>
+    <meta property="og:image:height" content={og.height}>
+    <meta property="og:image:alt" content={og.alt}>
+    <meta name="twitter:card" content="summary_large_image">
+    </>
+    )}
+
+    <slot name="head" />
+
+    <link rel="preload" href="/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles/brand.css">
+    <link rel="stylesheet" href="/styles/site.css">
+    <slot name="scripts" />
+</head>
+
+<body class={bodyClass}>
+    {skip && <a class="skip small" href={skip.to}>{skip.text}</a>}
+
+<Header nav={nav} home={home} />
+<slot />
+
+{footer && <Footer current={current} />}
+<slot name="end" />
+</body>
+</html>
