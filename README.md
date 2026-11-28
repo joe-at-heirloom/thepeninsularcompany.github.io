@@ -144,16 +144,9 @@ npm run deploy     # astro build, then wrangler deploy
 
 This uploads `dist/` to the Worker `thepeninsularcompany` on Joe's Cloudflare account (Wrangler is signed in on his Mac). The Worker also answers at thepeninsularcompany.thepenco.workers.dev, which is kept out of search.
 
-### Moving the domain from GitHub Pages
+### The move from GitHub Pages (done November 28, 2026)
 
-Until this is done, GitHub Pages still serves thepeninsularcompany.com from `main`, so this branch must not be merged to `main` before the domain moves: GitHub would publish the unbuilt source.
-
-1. `npm run deploy` and check the workers.dev address.
-2. In Cloudflare DNS, delete the four `@` A records, the four `@` AAAA records (185.199.x.153 and 2606:50c0:800x::153), and the `www` CNAME to `thepeninsularcompany.github.io`. Leave everything else alone: the iCloud MX records, the SPF and `apple-domain` TXT records, and the `world` subdomain.
-3. Uncomment `routes` in `wrangler.jsonc` and `npm run deploy` again. Wrangler attaches both names to the Worker and Cloudflare issues the certificates.
-4. Add a redirect rule for www to the apex: Rules, Redirect Rules, the "Redirect from WWW to root" template, 301, keep query string.
-5. Add the workers.dev and live hostnames to the Turnstile widget if the note form should work on previews.
-6. Merge to `main`, then turn off GitHub Pages for the repository. In that order: turning Pages off while DNS still pointed at GitHub would leave the domain open for someone else to claim.
+The site was served by GitHub Pages until November 28, 2026. That day the apex and `www` CNAME records to `thepeninsularcompany.github.io` were deleted, `routes` in `wrangler.jsonc` attached both names to the Worker, a Redirect Rule ("Redirect from WWW to root", 301) was added on the zone, and GitHub Pages was turned off for the repository. The iCloud mail records, the DKIM record, and the `atlas` and `world` subdomains were not touched.
 
 ## IndexNow
 

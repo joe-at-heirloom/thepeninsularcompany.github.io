@@ -11,10 +11,11 @@
     "html_handling": "auto-trailing-slash"
   },
   // The preview address, thepeninsularcompany.thepenco.workers.dev. public/_headers keeps it out of search.
-  "workers_dev": true
-  // The live domains go here at cutover (see README, "Moving the domain"):
-  // "routes": [
-  //   {"pattern": "thepeninsularcompany.com", "custom_domain": true},
-  //   {"pattern": "www.thepeninsularcompany.com", "custom_domain": true}
-  // ]
+  "workers_dev": true,
+  // The live domains, as custom domains on the thepeninsularcompany.com zone. On every deploy Wrangler makes the
+  // Worker's custom domains match this list. A Redirect Rule on the zone sends www to the bare domain.
+  "routes": [
+    {"pattern": "thepeninsularcompany.com", "custom_domain": true},
+    {"pattern": "www.thepeninsularcompany.com", "custom_domain": true}
+  ]
 }
