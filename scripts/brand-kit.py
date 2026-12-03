@@ -9,8 +9,12 @@ pages). Run from the repo root:
     python3 scripts/brand-kit.py
 
 Needs rsvg-convert (brew install librsvg), fontTools and Pillow (pip), Google
-Chrome (for the letterhead PDF) and Poppler for PDF previews. public/brand/index.html is written by hand
-and is not touched.
+Chrome (for the letterhead PDF) and Poppler for PDF previews.
+
+The full kit (guide, standards, stationery, social covers, lake art, source masters) is internal:
+it is written to brand/ in the repo and never published. publish() copies only the logos, icons,
+avatar, and the email logo into public/brand/, with a logos-only ZIP. brand/index.html, the
+internal guide, is written by hand and is not touched; the public page is src/pages/brand/index.astro.
 """
 
 import os
@@ -28,7 +32,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / 'public'
-OUT = PUBLIC / 'brand'
+OUT = ROOT / 'brand'                  # internal, not published
+PUBLIC_BRAND = PUBLIC / 'brand'        # what the website serves
 # Playwright's headless shell exits when the PDF is written; full Chrome sometimes lingers.
 CHROMES = sorted(Path.home().glob('Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell'))
 CHROME = str(CHROMES[-1]) if CHROMES else '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -309,7 +314,7 @@ def build_signature():
     run('rsvg-convert', '-w', str(width * 2), '-o', str(logo), str(svg))
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg.read_text()).group(1).split()]
     h = round(width * vb[3] / vb[2])
-    src = '%s/brand/stationery/%s' % (SITE, logo.name)
+    src = '%s/brand/%s' % (SITE, logo.name)            # publish() puts the email logo at /brand/
 
     font = "font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif"
     link = 'color: #5E665F; text-decoration: none'
@@ -430,6 +435,40 @@ https://thepeninsularcompany.com
         archive.write(PUBLIC / 'fonts' / 'Archivo-OFL.txt', 'fonts/Archivo-OFL.txt')
 
 
+PUBLIC_README = """THE PENINSULAR COMPANY - LOGO FILES
+
+Use the supplied files rather than typing or recreating the logo.
+
+Full color: light backgrounds. Black: one-color printing. White: dark backgrounds.
+SVG and PDF are vectors; PNG files have transparent backgrounds.
+Keep clear space of half the green block's width on every side.
+
+COLORS
+Limestone #F1EEE6 / Ink #1B2926 / Pine #234B40
+
+Questions: hello@thepeninsularcompany.com
+https://thepeninsularcompany.com/brand/
+"""
+
+
+def publish():
+    """Copy the public subset of the kit into public/brand/: logos, icons, the avatar, and the
+    email signature's logo, plus a ZIP of the logos and icons. Everything else stays in brand/."""
+    shutil.rmtree(PUBLIC_BRAND, ignore_errors=True)
+    for folder in ('logo', 'icon'):
+        shutil.copytree(OUT / folder, PUBLIC_BRAND / folder)
+    (PUBLIC_BRAND / 'icon').mkdir(exist_ok=True)
+    for name in ('peninsular-avatar.png', 'peninsular-avatar.svg'):
+        shutil.copy2(OUT / 'social' / name, PUBLIC_BRAND / 'icon' / name)
+    shutil.copy2(OUT / 'stationery' / 'peninsular-email-logo.png', PUBLIC_BRAND / 'peninsular-email-logo.png')
+    write(PUBLIC_BRAND / 'README.txt', PUBLIC_README)
+    kit = PUBLIC_BRAND / 'peninsular-logos.zip'
+    with zipfile.ZipFile(kit, 'w', zipfile.ZIP_DEFLATED) as archive:
+        archive.write(PUBLIC_BRAND / 'README.txt', 'README.txt')
+        for p in sorted((PUBLIC_BRAND / 'logo').glob('*')) + sorted((PUBLIC_BRAND / 'icon').glob('*')):
+            archive.write(p, '%s/%s' % (p.parent.name, p.name))
+
+
 def build_share_image():
     """The link preview says what the home page says: the signature, the headline, and the lake under it.
     The company cover for social profiles stays name-first."""
@@ -485,6 +524,7 @@ if __name__ == '__main__':
     from brand_standards import build_standards
     build_standards(PUBLIC, OUT, CHROME)
     build_zip()
+    publish()
     for p in sorted(OUT.rglob('*')):
         if p.is_file():
             print('%8.1f KB  %s' % (p.stat().st_size / 1024, p.relative_to(ROOT)))

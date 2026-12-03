@@ -2,3 +2,14 @@
 /app/inkblotter /app/inkblotter/ 301
 /app/inkblotter/ https://joelint.com/apps/inkblotter/ 301
 /app/inkblotter/* https://joelint.com/apps/inkblotter/:splat 301
+
+# The full brand kit became internal on December 2, 2026. Its old public files lead to the brand page;
+# the email signature's logo moved up a folder, and signatures already pasted keep working.
+/brand/stationery/peninsular-email-logo.png /brand/peninsular-email-logo.png 301
+/brand/peninsular-brand-kit.zip /brand/peninsular-logos.zip 301
+/brand/stationery/* /brand/ 301
+/brand/standards/* /brand/ 301
+/brand/source/* /brand/ 301
+/brand/lake/* /brand/ 301
+/brand/social/* /brand/ 301
+/brand/TYPE-LICENSE.txt /brand/ 301

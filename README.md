@@ -65,17 +65,17 @@ Structured data: every page carries a JSON-LD `@graph`. The company is one `Orga
 
 ## Brand kit
 
-`public/brand/` holds six signature variants, icons, lake illustrations, social covers, letterhead, a two-sided business card, email signatures, and a six-page identity standard. The interactive guide at `/brand/` is linked from the footer and marked `noindex`. The ZIP includes a working offline guide, the licensed fonts, source vectors, and usage notes.
+The full kit is internal and lives in `brand/` at the root of the repo, which is never published: the interactive guide (`brand/index.html`, open it locally), six signature variants, icons, lake illustrations, social covers, letterhead, a two-sided business card, the email signature (`brand/stationery/peninsular-email-signature.html`), the six-page identity standard, the source masters in `brand/source/`, and a ZIP of all of it.
 
-`public/brand/source/` is the source of truth for the solid block and outlined signatures. `src/pages/index.astro` owns the lake drawing and its sky behavior. Shared identity tokens and display typography live in `public/styles/brand.css`; every page's layout lives in `public/styles/site.css`.
+The public brand page, `/brand/` (`src/pages/brand/index.astro`, linked from the footer, `noindex`), offers only the logos in color, black, and white, the square icon and the profile avatar, three colors, and `peninsular-logos.zip`. Those files are copies in `public/brand/`, along with `peninsular-email-logo.png`, which the email signature loads. `public/_redirects` sends the old public kit addresses to `/brand/`.
 
 ```sh
 python3 scripts/brand-kit.py
 ```
 
-The generator synchronizes the master signature into `src/components/Header.astro`, then creates the logo, icon, social, and stationery exports, PDFs, and ZIP. It needs `rsvg-convert` and `pdftoppm` (Homebrew librsvg and poppler), Python fontTools and Pillow, and Chrome or Playwright's headless shell. `scripts/brand_standards.py` lays out the identity standard and business card. The brand guide HTML is maintained by hand.
+The generator synchronizes the master signature into `src/components/Header.astro`, builds every export into `brand/`, then copies the public subset into `public/brand/`. It needs `rsvg-convert` and `pdftoppm` (Homebrew librsvg and poppler), Python fontTools and Pillow, and Chrome.
 
-The supplied colors are RGB. Letterhead is US Letter; cards are 3.5 × 2 inches, without bleed. Approve stock and a printer's proof before production. The email signature references a hosted logo and should be used only after its assets are published.
+The supplied colors are RGB. Letterhead is US Letter; cards are 3.5 × 2 inches, without bleed. Approve stock and a printer's proof before production.
 
 ## How the page is built
 

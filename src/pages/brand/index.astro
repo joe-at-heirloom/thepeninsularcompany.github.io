@@ -1,0 +1,93 @@
+---
+// The public brand page: the logo files, the icon, and three colors. Everything else in the
+// brand kit (guide, standards, stationery, social art) lives in brand/ in the repo and is not published.
+import Base from '../../layouts/Base.astro';
+
+const logos = [
+    {name: 'Stacked', file: 'peninsular-logo-stacked'},
+    {name: 'One line', file: 'peninsular-logo-line'},
+];
+const colorways = [
+    {name: 'Color', suffix: ''},
+    {name: 'Black', suffix: '-black'},
+    {name: 'White', suffix: '-white'},
+];
+const colors = [
+    {name: 'Pine', hex: '#234B40'},
+    {name: 'Ink', hex: '#1B2926'},
+    {name: 'Limestone', hex: '#F1EEE6'},
+];
+---
+<Base
+    title="Brand · The Peninsular Company"
+    description="Logo files, icon, and colors for The Peninsular Company."
+    canonical="https://thepeninsularcompany.com/brand/"
+    robots="noindex"
+>
+    <main id="main" class="doc brand-page">
+        <div class="wrap grid">
+            <div class="doc-head">
+                <h1>Brand</h1>
+                <p class="updated">Logo files and colors. Please use them as supplied.</p>
+                <p class="section-action"><a class="link" href="/brand/peninsular-logos.zip" download>Download all (ZIP)</a></p>
+            </div>
+        </div>
+
+        <div class="wrap grid doc-row">
+            <p class="section-label">Logo</p>
+            <div class="doc-body">
+                {logos.map((logo) => (
+                    <div class="logo-set">
+                        <div class="logo-views">
+                            <figure class="on-light"><img src={`/brand/logo/${logo.file}.svg`} alt={`The Peninsular Company, ${logo.name.toLowerCase()} logo`}></figure>
+                            <figure class="on-dark"><img src={`/brand/logo/${logo.file}-white.svg`} alt=""></figure>
+                        </div>
+                        <p class="logo-name">{logo.name}</p>
+                        <ul class="files small" role="list">
+                            {colorways.map((way) => (
+                                <li>
+                                    <span class="muted">{way.name}</span>
+                                    {['svg', 'png', 'pdf'].map((ext) => (
+                                        <a href={`/brand/logo/${logo.file}${way.suffix}.${ext}`} download>{ext.toUpperCase()}</a>
+                                    ))}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+
+        <div class="wrap grid doc-row">
+            <p class="section-label">Icon</p>
+            <div class="doc-body">
+                <div class="icon-set">
+                    <img src="/brand/icon/peninsular-icon.svg" alt="The Peninsular Company icon" width="96" height="96">
+                    <img src="/brand/icon/peninsular-avatar.svg" alt="" width="96" height="96" class="round">
+                </div>
+                <ul class="files small" role="list">
+                    <li><span class="muted">Square</span><a href="/brand/icon/peninsular-icon.svg" download>SVG</a><a href="/brand/icon/peninsular-icon-1024.png" download>PNG</a></li>
+                    <li><span class="muted">Profile</span><a href="/brand/icon/peninsular-avatar.svg" download>SVG</a><a href="/brand/icon/peninsular-avatar.png" download>PNG</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="wrap grid doc-row">
+            <p class="section-label">Color</p>
+            <div class="doc-body">
+                <ul class="swatches" role="list">
+                    {colors.map((c) => (
+                        <li><span class="chip" style={`background: ${c.hex}`}></span><span>{c.name}</span><span class="muted small">{c.hex}</span></li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+
+        <div class="wrap grid doc-row">
+            <p class="section-label">Questions</p>
+            <div class="doc-body">
+                <p><a class="link" href="mailto:hello@thepeninsularcompany.com?subject=Brand">hello@thepeninsularcompany.com</a></p>
+            </div>
+        </div>
+    </main>
+</Base>
