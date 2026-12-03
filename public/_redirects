@@ -7,7 +7,13 @@
 # the email signature's logo moved up a folder, and signatures already pasted keep working.
 /brand/stationery/peninsular-email-logo.png /brand/peninsular-email-logo.png 301
 /brand/peninsular-brand-kit.zip /brand/peninsular-logos.zip 301
-/brand/stationery/* /brand/ 301
+/brand/stationery/peninsular-email-signature /brand/ 301
+/brand/stationery/peninsular-email-signature.html /brand/ 301
+/brand/stationery/peninsular-letterhead.pdf /brand/ 301
+/brand/stationery/peninsular-letterhead.png /brand/ 301
+/brand/stationery/peninsular-business-card.pdf /brand/ 301
+/brand/stationery/peninsular-business-card-front.png /brand/ 301
+/brand/stationery/peninsular-business-card-back.png /brand/ 301
 /brand/standards/* /brand/ 301
 /brand/source/* /brand/ 301
 /brand/lake/* /brand/ 301
