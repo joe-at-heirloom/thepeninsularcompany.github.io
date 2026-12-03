@@ -120,9 +120,18 @@ a:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
 .hero-route p { max-width: 44ch; margin: 10px 0 16px; color: var(--ink-2); font-size: 17px; line-height: 1.5; }
 .hero-route a { display: inline-block; }
 @media (max-width: 640px) {
-    .hero-balanced { row-gap: 24px; }
-    .hero-route { grid-column: 1 / -1; }
-    .hero-kicker { max-width: 30ch; }
+    /* On a phone the hero is the headline, one statement, and the two routes side by side.
+       The kicker repeats the statement and each route's sentence repeats its section, so they wait for the page below. */
+    .hero.hero-balanced { row-gap: 0; padding-top: 28px; padding-bottom: 40px; }
+    .hero-kicker { display: none; }
+    .hero.hero-balanced h1 { font-size: clamp(34px, 10.4vw, 46px); }
+    .hero.hero-balanced .hero-side { margin-top: 18px; }
+    .hero-balanced .statement { font-size: 17px; line-height: 1.45; }
+    .hero-route { grid-column: span 6; align-self: start; margin-top: 28px; padding-top: 14px; border-top-color: var(--ink); }
+    .hero-route .wide { display: none; }
+    .hero-route h2 { font-size: 18px; }
+    .hero-route p { display: none; }
+    .hero-route a { margin-top: 8px; font-size: 14.5px; }
 }
 
 /* ---------- The lake ---------- */
@@ -548,7 +557,7 @@ h2.section-label { font-family: var(--font); }
 
 @media (max-width: 700px) {
     /* The nav takes its own row under the signature. */
-    .site-nav { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); width: 100%; gap: 6px 8px; padding-top: 12px; border-top: 1px solid var(--rule); }
+    .site-nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; width: 100%; gap: 2px 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
     .site-nav a { font-size: 14px; white-space: nowrap; }
 }
 
