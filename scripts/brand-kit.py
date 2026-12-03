@@ -300,34 +300,34 @@ body { font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-seri
 
 
 def build_signature():
-    """Email signatures to paste into Mail or Gmail. The logo loads from the live site,
-    so it shows only once brand/ is published."""
+    """Email signatures to paste into Mail or Gmail: a small logo, a name, one line of links.
+    The logo loads from the live site."""
     folder = OUT / 'stationery'
     logo = folder / 'peninsular-email-logo.png'
-    run('rsvg-convert', '-w', '452', '-o', str(logo), str(OUT / 'logo' / 'peninsular-logo-line.svg'))
-    with Image.open(logo) as im:
-        h = round(im.height * 226 / im.width)
+    svg = OUT / 'logo' / 'peninsular-logo-line.svg'
+    width = 120                                   # shown at 120 px, drawn at 2x for sharp screens
+    run('rsvg-convert', '-w', str(width * 2), '-o', str(logo), str(svg))
+    vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg.read_text()).group(1).split()]
+    h = round(width * vb[3] / vb[2])
     src = '%s/brand/stationery/%s' % (SITE, logo.name)
 
     font = "font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif"
+    link = 'color: #5E665F; text-decoration: none'
     def block(person):
-        name = ('<p style="margin: 0 0 2px; font-size: 14px; font-weight: 600; color: %s">Joe Lint</p>'
-                '<p style="margin: 0 0 14px; font-size: 13px; color: #5E665F">Principal</p>' % INK) if person else ''
+        name = ('<p style="margin: 0 0 8px; font-size: 13px; line-height: 1.4; color: %s"><b style="font-weight: 600">Joe Lint</b>'
+                '<span style="color: #5E665F"> &middot; Principal</span></p>' % INK) if person else ''
         return (
             '<table cellpadding="0" cellspacing="0" border="0" style="%(font)s; color: %(ink)s"><tr><td>'
             '%(name)s'
-            '<a href="%(site)s" style="display: block; line-height: 0"><img src="%(src)s" width="226" height="%(h)d" '
+            '<a href="%(site)s" style="display: block; line-height: 0"><img src="%(src)s" width="%(w)d" height="%(h)d" '
             'alt="The Peninsular Company" style="display: block; border: 0"></a>'
-            '<p style="margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #5E665F">'
-            '<a href="mailto:hello@thepeninsularcompany.com" style="color: %(ink)s; text-decoration: none">hello@thepeninsularcompany.com</a><br>'
-            '<a href="%(site)s" style="color: %(ink)s; text-decoration: none">thepeninsularcompany.com</a><br>'
-            'Detroit, Michigan</p>'
+            '<p style="margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: #5E665F">'
+            '<a href="%(site)s" style="%(link)s">thepeninsularcompany.com</a></p>'
             '</td></tr></table>'
-            % {'font': font, 'ink': INK, 'name': name, 'site': SITE, 'src': src, 'h': h}
+            % {'font': font, 'ink': INK, 'name': name, 'site': SITE, 'src': src, 'w': width, 'h': h, 'link': link}
         )
 
-    text = ('Joe Lint\nPrincipal\nThe Peninsular Company\nhello@thepeninsularcompany.com\n'
-            'thepeninsularcompany.com\nDetroit, Michigan')
+    text = 'Joe Lint · Principal\nThe Peninsular Company\nthepeninsularcompany.com'
     page = '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Email signature · The Peninsular Company</title>
@@ -343,7 +343,7 @@ pre { margin: 0; font: 13px/1.5 ui-monospace, Menlo, monospace; white-space: pre
 </style></head><body><main>
 <h1>Email signature</h1>
 <p class="how">Select a signature, copy it, and paste it into your mail app's signature settings.
-Publish the brand kit before using the signature, so its logo is available to email recipients.</p>
+The logo loads from thepeninsularcompany.com.</p>
 <h2>With name</h2>
 %(person)s
 <h2>Company only</h2>
